@@ -1,11 +1,12 @@
 # Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.12` (December 16, 2026)
+**Release:** `v1.12` (December 16, 2026)  
+**Preprint (Zenodo, all versions):** [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783)
 
 This repository contains the frozen manuscript (`v1.12`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24*.
 
-**Companion paper:** *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks* (`v1.17`), [`david44hello/paper_spherical-crystallization`](https://github.com/david44hello/paper_spherical-crystallization). Both repositories carry the same byte-identical shared `lean/` formalization.
+**Companion paper:** *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks* (`v1.17`), [`david44hello/paper_spherical-crystallization`](https://github.com/david44hello/paper_spherical-crystallization), Zenodo [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764). Both repositories carry the same byte-identical shared `lean/` formalization.
 
 ## Summary
 
