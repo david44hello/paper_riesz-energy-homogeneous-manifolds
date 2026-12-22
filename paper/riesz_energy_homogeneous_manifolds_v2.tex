@@ -1,0 +1,740 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true,babel=false]{microtype}
+\microtypecontext{expansion=basictext}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheoremstyle{breakopen}
+  {6pt}{6pt}
+  {\normalfont}{}
+  {\bfseries}{.}
+  {\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakopen}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bm}{\mathbf{m}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\Binomial}{Binomial}
+\DeclareMathOperator{\Reop}{Re}
+\newcommand{\flatlab}{\mathrm{flat}}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\add}{\mathrm{add}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+
+\title[Repelling Points Beyond Spheres]{Repelling Points' Energy Correction Solved \\ Beyond Spheres in Dimensions 2, 8 and 24}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\small\NoCaseChange{\href{https://doi.org/10.5281/zenodo.25290784}{December 16, 2026, 12:36 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/UESTK.LMYMW}{mathpreprints.org/UESTK.LMYMW}}}
+\subjclass[2020]{Primary 31B15, 52C17; Secondary 11H06, 11R80, 60G55}
+\keywords{Riesz energy, logarithmic energy, Brauchart--Hardin--Saff conjecture, Epstein zeta function, homogeneous manifolds, totally real number fields, box discrepancy, crystallization, $E_8$ lattice, Leech lattice}
+
+\begin{document}
+
+\begin{abstract}
+Let $M$ be a compact smooth $d$-dimensional submanifold of Euclidean space whose Euclidean symmetries act transitively on it, such as a round sphere or a flat torus. When $-2 < s < d$, the optimal Riesz $s$-energy of $N$ points on $M$ has leading term $I_s(M) N^2$ and next term of order $N^{1+s/d}$. Given any $d \ge 2$ and any covolume-one lattice $\Gamma \subset \bR^d$, we use randomly shifted lattices from totally real number fields to build configurations whose energy is at most $I_s(M) N^2 + A^{-s/d} Z_\Gamma(s) N^{1+s/d} + o(N^{1+s/d})$ for $0 < s < d$, where $A$ is the volume of $M$ and $Z_\Gamma$ is the Epstein zeta function. We prove analogous bounds for $-2 < s < 0$, where we maximize the energy, and for the logarithmic energy. In dimensions $2$, $8$ and $24$, these bounds meet the opposite bounds from universal optimality of $A_2$, $E_8$ and the Leech lattice. Thus we determine the second-order term on every such $M$, as Brauchart, Hardin and Saff conjectured for spheres, and we conclude that nearly optimal configurations crystallize.\footnotemark[2]
+\end{abstract}
+
+\maketitle
+
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-16, 12:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25290784}{doi:10.5281/zenodo.25290784} (latest \href{https://doi.org/10.5281/zenodo.25290783}{25290783}) $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v1.12}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02884}{Hexagon 2612.02884}
+\item \textbf{2026-12-22, 20:24 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542462}{doi:10.5281/zenodo.25542462} $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v1.12/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 2 of 10 checked statements are proved unconditionally (Lemmas~3.1 and~3.2, and Proposition~1.5 of the companion paper~\cite{Goe26}, which shares this Lean code), and 8 (including Theorem~1.2, Corollary~1.3, and Lemma~2.1, with Theorem~1.1 as an internal step) are proved from the geometric estimates for the manifold in Sections~2, 4, and~5 of the companion paper, proved there by hand, and in part from the Gaussian universal optimality and periodic uniqueness theorems~\cite{CKMRV22,Ope26a} and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Theorem~1.2, Corollary~1.3, and Lemma~2.1 are not formalized as stated.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+How much energy do $N$ repelling points on a compact manifold need, and what do optimal configurations look like? For the Riesz $s$-energy on the round sphere $S^d$, we start from potential theory: as long as $-2 < s < d$, the optimal energy grows like $I_s(S^d) N^2$, where $I_s$ is the energy of the uniform measure. The second term records the local geometry. Brauchart, Hardin and Saff~\cite{BHS12} conjectured that in dimensions $d = 2$, $4$, $8$ and $24$, this term equals $Z_\Lambda(s)\, A^{-s/d} N^{1+s/d}$, where $A$ is the volume of $S^d$ and $Z_\Lambda$ is the Epstein zeta function of the triangular lattice $A_2$, the lattice $D_4$, the $E_8$ lattice or the Leech lattice. In other words, the conjecture says that an optimal configuration, viewed at the scale of the spacing, costs the same as the best lattice.
+
+In dimensions $2$, $8$ and $24$ the key input is universal optimality of $A_2$, $E_8$ and the Leech lattice among periodic configurations, proved for $E_8$ and the Leech lattice by Cohn, Kumar, Miller, Radchenko and Viazovska~\cite[Theorem~1.4]{CKMRV22}, and for $A_2$ in~\cite{Ope26a,Ope26b}. Using these results, Kitamura~\cite{Kit26a} proved the conjecture on $S^2$, $S^8$ and $S^{24}$ for $-2 < s < d$ and for the logarithmic energy. For the logarithmic energy on $S^2$, one also has a second route through~\cite{Ope26a}, Petrache and Serfaty~\cite[Corollary~4]{PS20} and B\'etermin and Sandier~\cite[Theorem~1.5]{BS18}. On general compact homogeneous submanifolds, Beltr\'an, Giannitsi, Hardin and Matzke~\cite[Theorem~1.4]{BGHM26} proved two-sided bounds of the correct order $N^{1+s/d}$. In the companion paper~\cite{Goe26}, we prove the lower bound on every compact homogeneous manifold $M$ of dimension $2$, $8$ or $24$, the matching upper bound for $s \ge d$, and a crystallization criterion showing that configurations whose energy matches the lattice second-order term look locally like the lattice.
+
+Here we prove the matching upper bound for $-2 < s < d$ and for the logarithmic energy on every such $M$ (Theorem~\ref{thm:upper}). For $-2 < s < 0$, where the energy is maximized, the roles of the two bounds are exchanged. We obtain this bound for every lattice $\Gamma$ of covolume one and in every dimension $d \ge 2$; universal optimality enters only through the lower bound. When $d \in \{2, 8, 24\}$, the two bounds meet (Theorem~\ref{thm:exact}), so we apply the crystallization criterion of~\cite{Goe26} on every $M$ (Corollary~\ref{cor:cryst}). In Figure~\ref{fig:landscape} and Table~\ref{tab:known}, we compare these results with what was previously known.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_landscape_B_v2.pdf}
+\caption{What was known and what we prove in this paper. Rows show the energy regimes; columns show the optimal energy on round spheres and on a compact homogeneous manifold $M$, the bound from an arbitrary lattice $\Gamma$, and local crystallization on $M$. Except in the third column, $d \in \{2, 8, 24\}$. \textbf{(a)}~Prior work. \textbf{(b)}~Results of this paper. In the third column, the coefficient is that of $A^{-s/d} N^{1+s/d}$ in the optimal Riesz energy and the constant is that of $N$ in the optimal logarithmic energy; for $-2 < s < 0$ the energy is maximized, so the bound is reversed. Dashed cells mark the companion paper~\cite{Goe26}, which also supplies the bound from universal optimality that, together with Theorem~\ref{thm:upper}, gives the exact second-order term.}
+\label{fig:landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Second-order term, $-2 < s < d$ and logarithmic & Lower bound (upper bound for $s < 0$) & Upper bound (lower bound for $s < 0$) \\
+\midrule
+$S^d$, $d \in \{2, 8, 24\}$ & \cite{Kit26a} & \cite{Kit26a} \\
+general $M$, $d \in \{2, 8, 24\}$ & \cite[Proposition~3.3]{Goe26} & this paper, Theorem~\ref{thm:upper} \\
+general $M$, any $d \ge 2$ & order $N^{1+s/d}$ \cite{BGHM26} & $\inf_\Gamma Z_\Gamma(s)$ for $s > 0$, $\sup_\Gamma Z_\Gamma(s)$ for $s < 0$, $\inf_\Gamma Z'_\Gamma(0)$ for the logarithmic energy, this paper, Theorem~\ref{thm:upper} \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\caption{The second-order term of the optimal Riesz and logarithmic energies. The constants are the lattice values $A^{-s/d} Z_\Lambda(s)$ and $\frac{1}{d}\log A + Z'_\Lambda(0)$ for $\Lambda = A_2$, $E_8$, Leech. For $s < 0$ the energy is maximized, so the roles of the two bounds are exchanged.}
+\label{tab:known}
+\end{table}
+
+\subsection{Setting}\label{subsec:setting}
+
+We use the setting of~\cite{Goe26}, except that the dimension $d \ge 2$ is arbitrary until Theorem~\ref{thm:exact}. Let $M \subset \bR^m$ ($m > d$) be a smooth, compact, embedded $d$-dimensional submanifold without boundary that is \emph{extrinsically homogeneous}: for all $x, y \in M$ there is an isometry $T$ of $\bR^m$ with $T(M) = M$ and $T(x) = y$. Examples are the round spheres, flat Clifford tori, and compact Lie groups and symmetric spaces with equivariant isometric embeddings. Let $A := \cH^d(M)$ and $\sigma_M := A^{-1}\cH^d|_M$, where $\cH^d$ is $d$-dimensional Hausdorff measure.
+
+For a lattice $\Gamma \subset \bR^d$ of covolume $1$ we write $\Gamma^*$ for the dual lattice, and
+\begin{equation}\label{eq:theta-zeta}
+  \Theta_\Gamma(t) := \sum_{v \in \Gamma} e^{-\pi t |v|^2} \quad (t > 0),
+  \qquad
+  Z_\Gamma(s) := \sum_{v \in \Gamma \setminus \{0\}} |v|^{-s} \quad (\Reop s > d).
+\end{equation}
+The Epstein zeta function $Z_\Gamma$ continues meromorphically to $\bC$, with a single simple pole at $s = d$, and $Z_\Gamma(0) = -1$. By Poisson summation, $\Theta_\Gamma(t) = t^{-d/2}\,\Theta_{\Gamma^*}(1/t)$. In dimensions $2$, $8$ and $24$ we write $\Lambda_2$ for the triangular lattice, $\Lambda_8 := E_8$ and $\Lambda_{24}$ for the Leech lattice, all scaled to covolume $1$.
+
+For $N \ge 2$ distinct points $X_N = \{x_1, \dots, x_N\} \subset M$ we use the ordered energies
+\begin{equation}\label{eq:energies}
+  E_s(X_N) := \sum_{i \neq j} |x_i - x_j|^{-s} \quad (s > -2,\ s \neq 0),
+  \qquad
+  E_{\log}(X_N) := -\sum_{i \neq j} \log |x_i - x_j|.
+\end{equation}
+The optimal energy $E_s(M; N)$ is the infimum of $E_s(X_N)$ over $N$-point sets when $s > 0$ and the supremum when $-2 < s < 0$. Similarly, $E_{\log}(M; N)$ is the infimum of $E_{\log}$. For $-2 < s < d$, $s \neq 0$, the continuous energies are
+\begin{equation}\label{eq:continuous}
+  I_s(M) := \iint |x - y|^{-s}\,d\sigma_M(x)\,d\sigma_M(y),
+  \qquad
+  W_{\log}(M) := -\iint \log |x - y|\,d\sigma_M(x)\,d\sigma_M(y).
+\end{equation}
+A sequence $(X_N)_{N \ge 2}$ is \emph{near-optimal} if $|E_s(X_N) - E_s(M; N)| = o(N^{1+s/d})$, or $|E_{\log}(X_N) - E_{\log}(M; N)| = o(N)$ for the logarithmic energy. We put $R := (N/A)^{1/d}$, the inverse of the typical spacing.
+
+\needspace{12\baselineskip}
+\subsection{Main results}\label{subsec:results}
+
+\begin{theorem}[Upper bounds from any lattice]\label{thm:upper}
+Let $d \ge 2$, let $M$ be as above, and let $\Gamma \subset \bR^d$ be a lattice of covolume $1$. Then
+\begin{align}
+  \limsup_{N \to \infty} \frac{E_s(M; N) - I_s(M) N^2}{A^{-s/d} N^{1+s/d}} &\le Z_\Gamma(s) && (0 < s < d), \label{eq:up-pos} \\
+  \liminf_{N \to \infty} \frac{E_s(M; N) - I_s(M) N^2}{A^{-s/d} N^{1+s/d}} &\ge Z_\Gamma(s) && (-2 < s < 0), \label{eq:up-neg} \\
+  \limsup_{N \to \infty} \frac{E_{\log}(M; N) - W_{\log}(M) N^2 + \frac{1}{d} N \log N - \frac{\log A}{d} N}{N} &\le Z'_\Gamma(0). && \label{eq:up-log}
+\end{align}
+\end{theorem}
+
+For $-2 < s < 0$ the optimal energy is a supremum, so~\eqref{eq:up-neg} is again a bound on the side opposite to the universal one. In dimensions $2$, $8$ and $24$ the universal bounds of~\cite[Proposition~3.3]{Goe26} close the gap.
+
+\begin{theorem}[Exact second-order terms]\label{thm:exact}
+Let $d \in \{2, 8, 24\}$, $\Lambda = \Lambda_d$, and let $M$ be as above. As $N \to \infty$,
+\begin{align}
+  E_s(M; N) &= I_s(M) N^2 + A^{-s/d} Z_\Lambda(s) N^{1+s/d} + o(N^{1+s/d}) \qquad (-2 < s < d,\ s \neq 0), \label{eq:exact-riesz} \\
+  E_{\log}(M; N) &= W_{\log}(M) N^2 - \frac{1}{d} N \log N + \Bigl(\frac{1}{d}\log A + Z'_\Lambda(0)\Bigr) N + o(N). \label{eq:exact-log}
+\end{align}
+\end{theorem}
+
+To state the consequence for the shape of configurations, let $\exp_x : T_x M \to M$ be the exponential map, $\rho_0 > 0$ the injectivity radius of $M$, $\varrho_M$ the geodesic distance, and $\iota_x : T_x M \to \bR^d$ an orthonormal identification. For $T > 0$ with $T/R < \rho_0$, the configuration seen from $x \in M$ at the scale of the spacing is
+\begin{equation}\label{eq:view}
+  \Xi_{N, x, T} := \bigl\{ R\,\iota_x(\exp_x^{-1}(y)) : y \in X_N,\ \varrho_M(x, y) \le T/R \bigr\} \subset \bR^d.
+\end{equation}
+
+\begin{corollary}[Crystallization on every homogeneous manifold]\label{cor:cryst}
+Let $d \in \{2, 8, 24\}$, $\Lambda = \Lambda_d$, and let $M$ be as above. Let $(X_N)$ be near-optimal for some $-2 < s < d$, $s \neq 0$, or for the logarithmic energy. Then:
+\begin{enumerate}
+  \item The empirical measures $\frac{1}{N}\sum_{x \in X_N} \delta_x$ converge weakly to $\sigma_M$.
+  \item There exist $T_N \to \infty$, $\delta_N \to 0$ and subsets $E_N \subset X_N$ with $\#E_N = o(N)$ such that for every $x \in X_N \setminus E_N$ there are an orthogonal map $O_x \in O(d)$ and a bijection $\varphi_x : \Xi_{N, x, T_N} \to O_x \Lambda \cap \overline{B(0, T_N)}$ with $|\varphi_x(u) - u| \le \delta_N$ for all $u \in \Xi_{N, x, T_N}$.
+  \item If $d = 2$, then $X_N$ is asymptotically regular hexagonal, in the sense of Gruber~\cite[Section~4.3]{Gru00}, of edge length $\sigma_N = (2A/(\sqrt{3}\,N))^{1/2}$, for either the geodesic or the chordal distance.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{rem:results}
+(a)~On $S^d$, Theorem~\ref{thm:exact} is due to Kitamura~\cite[Theorems~1.1 and~1.3]{Kit26a}, and Corollary~\ref{cor:cryst} is part of~\cite[Theorem~1.1]{Goe26}. Our new cases are the manifolds $M \neq S^d$; for instance, on the flat Clifford tori in $\bR^4$, we obtain Gruber's hexagonal pattern for the Coulomb energy $s = 1$ from Corollary~\ref{cor:cryst}(3).
+
+(b)~Theorem~\ref{thm:upper} does not use universal optimality. When we optimize over $\Gamma$ in any dimension $d \ge 2$, we bound the second-order coefficient on every $M$ from above by $\inf_\Gamma Z_\Gamma(s)$ for $0 < s < d$, and from below by $\sup_\Gamma Z_\Gamma(s)$ for $-2 < s < 0$. Similarly, we bound the logarithmic constant from above by $\frac{1}{d}\log A + \inf_\Gamma Z'_\Gamma(0)$. For the periodic Riesz energy on flat tori, the corresponding bounds for $0 < s < d$ and for the logarithmic energy are due to Hardin, Saff, Simanek and Su~\cite[Corollary~3]{HSSS17}.
+
+(c)~When we combine Theorem~\ref{thm:exact} with~\cite[Theorem~1.4]{Goe26} for $s \ge d$, we see that on every $M$ the optimal energy has the lattice expansion of~\cite[Definition~3.2]{Goe26} for every $s > -2$, $s \neq 0$, and for the logarithmic energy: the second-order term for $s < d$, the $N^2$ term for $s = d$, and the leading term for $s > d$. Thus Corollary~\ref{cor:cryst} removes the hypothesis ``$s \ge d$ or $M = S^d$'' from~\cite[Theorem~1.1]{Goe26}.
+\end{remark}
+
+\subsection{Idea of the proof}\label{subsec:idea}
+
+We start the proof of Theorem~\ref{thm:upper} from an exact Gaussian identity. We rescale $M$ by $R$ so that the points have unit density, and we compare the point counting measure $\mu_N$ with the volume measure $\lambda_R$ through
+\[
+  D_N(t) = \frac{1}{N} \iint e^{-\pi t |y - z|^2}\,d(\mu_N - \lambda_R)(y)\,d(\mu_N - \lambda_R)(z) \ \ge\ 0 \qquad (t > 0).
+\]
+By the Mellin identities of~\cite{Goe26}, for $0 < s < d$ the second-order term of $E_s(X_N)$ equals $A^{-s/d} N^{1+s/d}$ times $\frac{\pi^{s/2}}{\Gamma(s/2)}\int_0^\infty t^{s/2 - 1}(D_N(t) - 1)\,dt$, while the same integral with $\Theta_\Gamma(t) - t^{-d/2}$ in place of $D_N(t)$ equals $Z_\Gamma(s)$. Hence we seek configurations with $D_N(t) \approx \Theta_\Gamma(t) - t^{-d/2}$ in an integrated sense across all $t > 0$.
+
+When $t$ is large, the Gaussian sees only short distances, so we use a local copy of $\Gamma$. When $t$ is small, by contrast, $D_N(t)$ measures how accurately the points match the volume of large regions, and the weight $t^{s/2-1}$ is large when $s$ is small. If we cut an ordinary lattice such as $\bZ^d$ along the boundary of a box of side $T$, the point count can be off by order $T^{d-1}$. This error is harmless for $s \ge d$, so the lattice patches of~\cite[Section~4]{Goe26} already suffice. In general, for $s < d$, and especially for $s \le 0$ and the logarithmic energy, we need a small-$t$ bound on the energy of each cube, per unit volume, that is uniform in the cube side $L$. We prove such a bound for the flat cube in Lemma~\ref{lem:lowfreq}, and we construct the configurations in four steps.
+
+\begin{enumerate}
+  \item \emph{Lattices with small box discrepancy} (Section~\ref{sec:lattices}). From totally real number fields, we construct lattices that are dense among all covolume-one lattices and whose point counts in every box of side at most $T$ are accurate up to $O(\log^d T)$.
+  \item \emph{An unbiased random tiling} (Section~\ref{sec:tiling}). We tile each chart of $M$ by cubes of side $L$, place an independent randomly shifted copy of such a lattice in each cube, and add $O(\log^d L)$ independent uniform points so that every cube holds exactly $L^d$ points. Since each cube then has zero total charge and zero mean charge, distinct cubes have zero cross-interaction in expectation. Near the seams of the charts, we cut the remaining region into cells of unit volume and place one random point in each cell.
+  \item \emph{Integration by parts in boxes} (Section~\ref{sec:cube}). Since the Gaussian kernel factors over coordinates, when we integrate by parts in every coordinate we move derivatives onto the kernel and obtain box counts controlled by our discrepancy bound. In this way, we derive the small-$t$ bound on $\bE[D_N(t)]$.
+  \item \emph{Limits} (Section~\ref{sec:proofs}). We send $N \to \infty$, then let the chart distortion tend to $0$, then send $L \to \infty$, and finally approximate $\Gamma$ by number-field lattices.
+\end{enumerate}
+
+We use random shifts so that distinct cubes are independent; otherwise, the boundary layers of neighboring cubes interact at long range. In Section~\ref{sec:gauss}, we record the Mellin identities and reduce Theorem~\ref{thm:upper} to a bound on $D_N$. In Section~\ref{sec:proofs}, we prove the main theorems and corollary, and in Section~\ref{sec:discussion}, we state two open questions. We defer the proofs of the technical lemmas to Appendices~\ref{app:lattices}--\ref{app:cube}.
+
+\section{Gaussian tests and the reduction}\label{sec:gauss}
+
+For an $N$-point configuration $X_N \subset M$ we set $M_R := R M \subset \bR^m$, $y_i := R x_i \in M_R$, $\mu_N := \sum_{i=1}^N \delta_{y_i}$, and $\lambda_R := \cH^d|_{M_R}$, a measure of mass $N$. Following~\cite[Section~3]{Goe26}, the Gaussian tests are
+\begin{equation}\label{eq:gauss-tests}
+  H_N(t) := \frac{1}{N} \sum_{i, j = 1}^N e^{-\pi t |y_i - y_j|^2},
+  \quad
+  B_N(t) := \int_{M_R} e^{-\pi t |y - z|^2}\,d\lambda_R(z),
+  \quad
+  D_N(t) := H_N(t) - B_N(t).
+\end{equation}
+By homogeneity, $B_N(t)$ does not depend on $y \in M_R$. For a finite signed measure $\nu$ on $\bR^m$, we write
+\begin{equation}\label{eq:Et}
+  \cE_t(\nu) := \iint e^{-\pi t |y - z|^2}\,d\nu(y)\,d\nu(z) \ \ge\ 0,
+\end{equation}
+which stays nonnegative since the Gaussian kernel has a positive Fourier transform. Since $\mu_N(M_R) = \lambda_R(M_R) = N$ and $B_N$ is constant on $M_R$, we have
+\begin{equation}\label{eq:DN-energy}
+  D_N(t) = \frac{1}{N}\,\cE_t(\mu_N - \lambda_R) \ \ge\ 0 \qquad (t > 0).
+\end{equation}
+
+We put $q := s/2$ and $K(q) := \pi^q/\Gamma(q)$, so $K(q) > 0$ for $q > 0$ and $K(q) < 0$ for $-1 < q < 0$. Next we record the Mellin identities for configurations and for lattices.
+
+\begin{lemma}[Mellin identities for configurations {\cite[Lemma~B.1]{Goe26}}]\label{lem:mellin-config}
+For every configuration $X_N \subset M$ of $N \ge 2$ distinct points,
+\begin{align}
+  E_s(X_N) - I_s(M) N^2 &= A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1}\bigl(D_N(t) - 1\bigr)\,dt \qquad (0 < s < d), \label{eq:mc-pos} \\
+  E_s(X_N) - I_s(M) N^2 &= A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1} D_N(t)\,dt \qquad (-2 < s < 0), \label{eq:mc-neg} \\
+  E_{\log}(X_N) - W_{\log}(M) N^2 &+ \frac{1}{d} N \log N - \frac{\log A}{d} N \notag \\
+  &= \frac{N}{2} \int_0^\infty \frac{D_N(t) - 1 + e^{-\pi t}}{t}\,dt, \label{eq:mc-log}
+\end{align}
+and the integrands are integrable.
+\end{lemma}
+
+In~\cite{Goe26} the lemma is stated for $d \in \{2, 8, 24\}$, but its proof uses only the Mellin formula $r^{-2q} = K(q)\int_0^\infty t^{q-1} e^{-\pi t r^2}\,dt$ for $r, q > 0$, its analogue $\int_0^\infty t^{q-1}(1 - e^{-\pi t r^2})\,dt = -K(q)^{-1} r^{-2q}$ for $-1 < q < 0$, Frullani's integral, the bound of~\cite[Lemma~A.3]{Goe26} and the homogeneity of $M$, so it holds for every $d \ge 2$. The same remark applies to the chart lemma~\cite[Lemma~A.1]{Goe26} and to the Gaussian integral of~\cite[Lemma~A.3]{Goe26}, which we use below.
+
+\begin{lemma}[Mellin identities for lattices]\label{lem:mellin-lattice}
+Let $\Gamma \subset \bR^d$ be a lattice of covolume $1$ and $p := d/2$. Then
+\begin{align}
+  Z_\Gamma(s) &= K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Gamma(t) - t^{-p} - 1\bigr)\,dt \qquad (0 < s < d), \label{eq:ml-pos} \\
+  Z_\Gamma(s) &= K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Gamma(t) - t^{-p}\bigr)\,dt \qquad (-2 < s < 0), \label{eq:ml-neg} \\
+  Z'_\Gamma(0) &= \frac{1}{2} \int_0^\infty \frac{\Theta_\Gamma(t) - t^{-p} - 1 + e^{-\pi t}}{t}\,dt. \label{eq:ml-log}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $q > p$, the identity $Z_\Gamma(2q) = K(q)\int_0^\infty t^{q-1}(\Theta_\Gamma(t) - 1)\,dt$ follows by summing $|v|^{-2q} = K(q)\int_0^\infty t^{q-1} e^{-\pi t |v|^2}\,dt$ over $v \in \Gamma \setminus \{0\}$. We split the integral at $t = 1$ and write $\Theta_\Gamma(t) - 1 = (\Theta_\Gamma(t) - t^{-p}) + (t^{-p} - 1)$ on $(0, 1]$. Since $\Theta_\Gamma(t) - t^{-p} = t^{-p}(\Theta_{\Gamma^*}(1/t) - 1)$ decays faster than any power of $t$ as $t \to 0$, this gives
+\[
+  \frac{Z_\Gamma(2q)}{K(q)} = \int_0^1 t^{q-1}\bigl(\Theta_\Gamma(t) - t^{-p}\bigr)\,dt + \frac{1}{q - p} - \frac{1}{q} + \int_1^\infty t^{q-1}\bigl(\Theta_\Gamma(t) - 1\bigr)\,dt,
+\]
+and the right-hand side is meromorphic in $q \in \bC$ with poles only at $q = p$ and $q = 0$. For $0 < q < p$ we use $\frac{1}{q-p} = -\int_1^\infty t^{q-p-1}\,dt$ and $-\frac{1}{q} = -\int_0^1 t^{q-1}\,dt$, and we obtain~\eqref{eq:ml-pos}. For $-1 < q < 0$ we use instead $-\frac{1}{q} = \int_1^\infty t^{q-1}\,dt$, which cancels the $-1$ on $[1, \infty)$ and yields~\eqref{eq:ml-neg}. For~\eqref{eq:ml-log}, we add and subtract $e^{-\pi t}$ in~\eqref{eq:ml-pos}. Since $K(q)\int_0^\infty t^{q-1} e^{-\pi t}\,dt = 1$, this gives
+\[
+  Z_\Gamma(2q) = -1 + K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Gamma(t) - t^{-p} - 1 + e^{-\pi t}\bigr)\,dt,
+\]
+where the integral now converges for $-1 < q < p$. Since $K(q) = q + O(q^2)$ as $q \to 0$, differentiating in $s = 2q$ at $s = 0$ gives~\eqref{eq:ml-log}.
+\end{proof}
+
+The two lemmas have the same shape. To compare them we define, for measurable $f : (0, \infty) \to \bR$ for which the integrals make sense,
+\begin{equation}\label{eq:Ms}
+  \cM_s(f) := \begin{cases}
+    \int_0^\infty t^{q-1}\bigl(f(t) - 1\bigr)\,dt & (0 < s < d), \\[2pt]
+    \int_0^\infty t^{q-1} f(t)\,dt & (-2 < s < 0), \\[2pt]
+    \frac{1}{2}\int_0^\infty \bigl(f(t) - 1 + e^{-\pi t}\bigr)\,t^{-1}\,dt & (\text{logarithmic}).
+  \end{cases}
+\end{equation}
+All three weights are positive, so $\cM_s$ is monotone: $f \le g$ implies $\cM_s(f) \le \cM_s(g)$. Let $m_N(s)$ be the infimum of $\cM_s(D_N)$ over all configurations of $N$ distinct points on $M$.
+
+\begin{lemma}[Reduction]\label{lem:reduction}
+Let $\Gamma \subset \bR^d$ be a lattice of covolume $1$. If
+\begin{equation}\label{eq:target}
+  \limsup_{N \to \infty} m_N(s) \le \cM_s\bigl(\Theta_\Gamma - t^{-d/2}\bigr)
+\end{equation}
+for some $-2 < s < d$, $s \neq 0$, or for the logarithmic energy, then the corresponding bound of Theorem~\ref{thm:upper} holds for $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:mc-pos} and~\eqref{eq:ml-pos}, for $0 < s < d$ we see that $(E_s(X_N) - I_s(M) N^2)/(A^{-s/d} N^{1+s/d}) = K(q)\,\cM_s(D_N)$ and $Z_\Gamma(s) = K(q)\,\cM_s(\Theta_\Gamma - t^{-d/2})$. Since $K(q) > 0$ and $E_s(M; N)$ is an infimum, the normalized optimal excess equals $K(q)\,m_N(s)$, so~\eqref{eq:target} gives~\eqref{eq:up-pos}. For $-2 < s < 0$, we use~\eqref{eq:mc-neg} and~\eqref{eq:ml-neg} in the same way. Here $K(q) < 0$ and $E_s(M; N)$ is a supremum, so the normalized optimal excess still equals $K(q)\,m_N(s)$; when we multiply~\eqref{eq:target} by $K(q) < 0$, the inequality reverses and we obtain~\eqref{eq:up-neg}. In the logarithmic case, we argue identically from~\eqref{eq:mc-log} and~\eqref{eq:ml-log}.
+\end{proof}
+
+We prove~\eqref{eq:target} using random configurations. If $Y_N$ is a random configuration whose points are almost surely distinct, then $m_N(s) \le \bE[\cM_s(D_N)]$. To move the expectation inside, we write $D_N - 1 = (H_N - 1) - B_N$ on $[1, \infty)$, where $H_N - 1 \ge 0$ and $B_N$ is deterministic with $B_N(t) \le C\,t^{-d/2}$~\cite[Lemma~A.3]{Goe26}, and we use $D_N \ge 0$ on $(0, 1]$. By Tonelli's theorem, we obtain
+\begin{equation}\label{eq:tonelli}
+  m_N(s) \le \bE\bigl[\cM_s(D_N)\bigr] = \cM_s\bigl(\bE[D_N]\bigr)
+\end{equation}
+in all three cases, whenever the right-hand side is finite.
+
+\section{Lattices with small box discrepancy}\label{sec:lattices}
+
+We say that a lattice $\Gamma \subset \bR^d$ of covolume $1$ has a \emph{norm floor} if there is $c_\Gamma > 0$ with
+\begin{equation}\label{eq:floor}
+  \prod_{j=1}^d |k_j| \ge c_\Gamma \qquad \text{for all } k = (k_1, \dots, k_d) \in \Gamma^* \setminus \{0\}.
+\end{equation}
+The standard examples come from totally real number fields: if $K$ is such a field of degree $d$ with embeddings $\sigma_1, \dots, \sigma_d$, then the vectors $(\sigma_1(\gamma), \dots, \sigma_d(\gamma))$ for nonzero $\gamma$ in an order of $K$ satisfy $\prod_j |\sigma_j(\gamma)| = |N_{K/\bQ}(\gamma)| \ge 1$. Frolov~\cite{Fro76} introduced these lattices for numerical integration, and Skriganov~\cite{Skr94} proved polylogarithmic discrepancy bounds for them. We need two facts, which we prove in Appendix~\ref{app:lattices}.
+
+\begin{lemma}[Density]\label{lem:floor}
+For every $d \ge 2$, the lattices of covolume $1$ with a norm floor are dense among all lattices of covolume $1$ in $\bR^d$: their generating matrices are dense in $\{B \in \GL_d(\bR) : |\det B| = 1\}$.
+\end{lemma}
+
+\begin{lemma}[Box discrepancy]\label{lem:disc}
+Let $d \ge 2$ and let $\Gamma$ have a norm floor. There is $C_1 = C_1(\Gamma) > 0$ such that for every $T \ge 2$, every $\alpha \ge 1$, every $x \in \bR^d$ and every axis-parallel box $B = \prod_{j=1}^d [a_j, b_j]$ with side lengths $b_j - a_j \in [0, T]$,
+\begin{equation}\label{eq:disc}
+  \bigl| \#\bigl((\alpha\Gamma + x) \cap B\bigr) - \alpha^{-d} |B| \bigr| \le C_1 \log^d(2T).
+\end{equation}
+\end{lemma}
+
+The same bound holds for half-open boxes, since we write any half-open box as an increasing union of closed boxes with the same side bound. By contrast, $\bZ^d$ incurs errors of order $T^{d-1}$ on boxes of side $T$ whose faces lie just outside lattice planes. To prove Lemma~\ref{lem:disc}, we smooth the box at scale $T^{-d}$, apply Poisson summation, and count dual vectors in dyadic boxes: by~\eqref{eq:floor}, any axis-parallel box of volume less than $c_\Gamma$ holds at most one dual vector.
+
+\section{An unbiased random tiling}\label{sec:tiling}
+
+We fix $\varepsilon \in (0, 1/2)$. By~\cite[Lemma~A.1]{Goe26}, we write $M$ as a disjoint union of Borel pieces $V_1, \dots, V_K$, where each $V_k$ lies in the image of a cube $[-a_k, a_k]^d$ under a smooth embedding $\psi_k$ that preserves volume exactly and changes chordal distances by a factor between $(1 + \varepsilon)^{-1}$ and $1 + \varepsilon$. For the seam set $\Sigma := \bigcup_k \partial V_k$, we have $\cH^d(\{x \in M : \dist(x, \Sigma) \le \delta\}) \le C_\varepsilon \delta$. On the rescaled manifold, we use the charts $\psi_{k, R}(u) := R\,\psi_k(R^{-1} u)$, which have the same two properties.
+
+We also fix a lattice $\Gamma$ with a norm floor and let $C_1 = C_1(\Gamma)$ be the constant of Lemma~\ref{lem:disc}. We choose an integer $L_0(\Gamma) \ge 2$ such that for all integers $L \ge L_0(\Gamma)$
+\begin{equation}\label{eq:rhoL}
+  \rho_L := 1 - \frac{2 C_1 \log^d(2L)}{L^d} \in \Bigl[\frac{1}{2}, 1\Bigr),
+  \qquad
+  \alpha_L := \rho_L^{-1/d} \in \bigl(1, 2^{1/d}\bigr].
+\end{equation}
+Here $\alpha_L \Gamma$ has density $\rho_L < 1$. By Lemma~\ref{lem:disc}, a cube of side $L$ contains between $L^d - 3C_1\log^d(2L)$ and $L^d - C_1\log^d(2L)$ points of any translate of $\alpha_L\Gamma$, so we add at most $3C_1\log^d(2L)$ points to bring the count to exactly $L^d$.
+
+\begin{lemma}[Random tiling]\label{lem:tiling}
+Let $\varepsilon \in (0, 1/2)$, let $\Gamma$ have a norm floor, and let $L \ge L_0(\Gamma)$ be an integer. For all sufficiently large $N$ there is a random configuration $Y_N = \{y_1, \dots, y_N\} \subset M_R$ of almost surely distinct points with the following properties, where $\mu_N := \sum_i \delta_{y_i}$.
+\begin{enumerate}
+  \item \emph{Decomposition.} There are a family $\cQ$ of disjoint subsets $Q \subset M_R$ and a partition of the rest $M_{\res} := M_R \setminus \bigcup_{Q \in \cQ} Q$ into cells $S_1, \dots, S_{m_{\res}}$, such that
+  \begin{equation}\label{eq:decomp}
+    \mu_N - \lambda_R = \sum_{Q \in \cQ} \mu_Q + \sum_{j=1}^{m_{\res}} \mu_{S_j},
+  \end{equation}
+  where the signed measures $\mu_Q$ and $\mu_{S_j}$ are independent and have mean zero.
+  \item \emph{Cubes.} Each $Q \in \cQ$ is the image under some $\psi_{k, R}$ of a cube of side $L$, so $\lambda_R(Q) = L^d$. The points in $Q$ are the image of $P_Q^{\flatlab} = P_Q^{\lat} \cup P_Q^{\add}$, where $P_Q^{\lat} = (\alpha_L\Gamma + u_Q) \cap [0, L)^d$ with $u_Q$ uniform on $\bR^d/\alpha_L\Gamma$, and $P_Q^{\add}$ consists of $r_Q := L^d - \#P_Q^{\lat}$ points that are independent and uniform in $[0, L)^d$ given $u_Q$. Here $C_1\log^d(2L) \le r_Q \le 3 C_1 \log^d(2L)$, and $\mu_Q = \sum_{y \in Q} \delta_y - \lambda_R|_Q$ has $\mu_Q(Q) = 0$.
+  \item \emph{Seam cells.} Each $S_j$ has $\lambda_R(S_j) = 1$ and holds one point $z_j$, uniform in $S_j$, so $\mu_{S_j} = \delta_{z_j} - \lambda_R|_{S_j}$. Their number is $m_{\res} = N - L^d\,\#\cQ = O_{L, \varepsilon}(R^{d-1})$, and for every $a \in (0, 2)$
+  \begin{equation}\label{eq:diam-sum}
+    \frac{1}{N} \sum_{j=1}^{m_{\res}} (\diam S_j)^a \le C_{L, \varepsilon, a} \cdot
+    \begin{cases}
+      R^{-1} & (a < d - 1), \\
+      R^{-1} \log(2R) & (a = d - 1), \\
+      R^{a - d} & (a > d - 1),
+    \end{cases}
+  \end{equation}
+  which tends to $0$ as $N \to \infty$.
+\end{enumerate}
+Consequently, for every $t > 0$,
+\begin{equation}\label{eq:ED-split}
+  \bE[D_N(t)] = \frac{1}{N}\sum_{Q \in \cQ} \bE[\cE_t(\mu_Q)] + \frac{1}{N}\sum_{j=1}^{m_{\res}} \bE[\cE_t(\mu_{S_j})],
+\end{equation}
+\begin{equation}\label{eq:res-cell}
+  \bE[\cE_t(\mu_{S_j})] = \iint_{S_j \times S_j} \bigl(1 - e^{-\pi t |x - y|^2}\bigr)\,d\lambda_R(x)\,d\lambda_R(y) \le \min\bigl(1, \pi t (\diam S_j)^2\bigr).
+\end{equation}
+\end{lemma}
+
+In~\eqref{eq:ED-split}, we use independence and zero mean so that all cross terms in $\bE[\cE_t(\mu_N - \lambda_R)]$ drop out. We build the cells $S_j$ bottom-up on a dyadic grid in $\bR^m$. Since each dyadic cube passes less than one unit of mass to its parent, only a few cells are large at any scale, and we obtain~\eqref{eq:diam-sum}. Figure~\ref{fig:tiling}(a) illustrates one chart; we give the proof in Appendix~\ref{app:tiling}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_tiling_B_v2.pdf}
+\caption{The construction behind Theorem~\ref{thm:upper}, for $d = 2$. \textbf{(a)}~One chart, tiled as in Lemma~\ref{lem:tiling} (schematic, cubes of side $L = 8$). Each cube holds its own randomly shifted copy of $\alpha_L\Gamma$ (green dots), topped up with a few independent uniform points (orange triangles) so that it holds exactly $L^2$ points. Near the seam (black curve), the rest is cut into cells of unit area, each holding one uniform point (blue dots). \textbf{(b)}~The largest error $|\#((\Gamma + x) \cap B) - |B||$ over $4000$ random axis-parallel boxes $B$ with sides at most $T$. It grows like $T$ for $\mathbb{Z}^2$ and stays polylogarithmic for the Frolov lattice $\Gamma = (2\sqrt{2})^{-1/2}\{(a + b\sqrt{2}, a - b\sqrt{2}) : a, b \in \mathbb{Z}\}$ (Lemma~\ref{lem:disc}). \textbf{(c)}~The flat-cube quantity $D^{\flatlab}_{L,\Gamma}(t)$ of~\eqref{eq:Dflat} at $t = L^{-2}$, averaged over $24$ random shifts. For $\mathbb{Z}^2$, which has no norm floor, each cube holds a randomly shifted grid with exactly $L^2$ points and no added points. For $\mathbb{Z}^2$ it stays of order $1$ as $L$ grows; for the Frolov lattice it tends to $0$, as~\eqref{eq:verylow} predicts.}
+\label{fig:tiling}
+\end{figure}
+
+\section{One cube}\label{sec:cube}
+
+By~\eqref{eq:ED-split}, the main contribution to $\bE[D_N]$ comes from single cubes. On the flat cube $[0, L]^d$, we write $\mu_Q^{\flatlab} := \sum_{x \in P_Q^{\flatlab}} \delta_x - \bfone_{[0, L]^d}\,dx$ and
+\begin{equation}\label{eq:Dflat}
+  D_{L, \Gamma}^{\flatlab}(t) := \frac{1}{L^d}\,\bE\bigl[\cE_t(\mu_Q^{\flatlab})\bigr] \ge 0 \qquad (t > 0).
+\end{equation}
+In the next lemma, which is the main technical step of the paper, we bound $D_{L, \Gamma}^{\flatlab}(t)$ for small $t$ uniformly in $L$.
+
+\begin{lemma}[Low frequencies]\label{lem:lowfreq}
+Let $d \ge 2$, let $\Gamma$ have a norm floor, and let $L \ge L_0(\Gamma)$. There are constants $C_2(\Gamma), C_3(\Gamma) > 0$, independent of $L$ and $t$, such that
+\begin{align}
+  D_{L, \Gamma}^{\flatlab}(t) &\le C_2(\Gamma)\, t\, L^{2-d} \log^{2d}(2L) && (0 < t \le L^{-2}), \label{eq:verylow} \\
+  D_{L, \Gamma}^{\flatlab}(t) &\le C_3(\Gamma)\, t^{d/2} \log^{2d}(2t^{-1/2}) && (L^{-2} \le t \le 1). \label{eq:intermediate}
+\end{align}
+\end{lemma}
+
+Here is how the argument works. Since the Gaussian kernel factors as $\prod_r e^{-\pi t (x_r - y_r)^2}$, when we integrate by parts in every coordinate in both variables, we turn $\cE_t(\mu)$ into a sum of integrals of mixed kernel derivatives against box masses $\mu(\prod_r [0, x_r])$. By Lemma~\ref{lem:disc}, these masses are deterministically $O(\log^d L)$. When $t \le L^{-2}$, each derivative gains a factor $tL^2$, while the terms with no derivatives vanish since $\mu_Q(Q) = 0$. When $L^{-2} \le t \le 1$, we subdivide the cube into subcubes of side about $t^{-1/2}$ and run the same argument on pairs of subcubes, whose interaction decays like a Gaussian in their separation. Figure~\ref{fig:tiling}(b)--(c) compares the Frolov lattice with $\mathbb{Z}^2$; we prove Lemma~\ref{lem:lowfreq} in Appendix~\ref{app:cube}.
+
+Next we compare curved cubes with the flat cube, bound large $t$, and compute the limit as $L \to \infty$. We set
+\begin{equation}\label{eq:S-I}
+  S_{L, \Gamma}(u) := \frac{1}{L^d}\,\bE\Biggl[\sum_{\substack{x, y \in P_Q^{\flatlab} \\ x \neq y}} e^{-\pi u |x - y|^2}\Biggr],
+  \qquad
+  I_L(u) := \frac{1}{L^d} \iint_{[0, L]^d \times [0, L]^d} e^{-\pi u |x - y|^2}\,dx\,dy.
+\end{equation}
+
+\begin{lemma}[Curved cubes, large $t$, and the limit $L \to \infty$]\label{lem:curved}
+Keep the hypotheses of Lemmas~\ref{lem:tiling} and~\ref{lem:lowfreq}.
+\begin{enumerate}
+  \item For every $Q \in \cQ$ and every $t > 0$,
+  \begin{equation}\label{eq:curved}
+    0 \le \frac{1}{L^d}\,\bE[\cE_t(\mu_Q)] \le \min\Bigl(16\pi d\,L^{d+2}\,t,\ 1 + S_{L, \Gamma}\bigl(t(1+\varepsilon)^{-2}\bigr) - I_L\bigl(t(1+\varepsilon)^2\bigr)\Bigr),
+  \end{equation}
+  and on the flat cube $D_{L, \Gamma}^{\flatlab}(t) = 1 + S_{L, \Gamma}(t) - I_L(t) \le 16\pi d\,L^{d+2}\,t$.
+  \item There is $C_4(\Gamma) > 0$, independent of $N$, $\varepsilon \in (0, 1/2)$ and $L \ge L_0(\Gamma)$, such that for every $t \ge 1$
+  \begin{equation}\label{eq:large-t}
+    \bigl| S_{L, \Gamma}\bigl(t(1+\varepsilon)^{-2}\bigr) - I_L\bigl(t(1+\varepsilon)^2\bigr) \bigr| \le C_4(\Gamma)\,t^{-d/2},
+    \qquad
+    \bigl| D_{L, \Gamma}^{\flatlab}(t) - 1 \bigr| \le C_4(\Gamma)\,t^{-d/2}.
+  \end{equation}
+  \item For every $t > 0$,
+  \begin{equation}\label{eq:L-limit}
+    \lim_{L \to \infty} D_{L, \Gamma}^{\flatlab}(t) = \Theta_\Gamma(t) - t^{-d/2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+Part~(3) is why we use the random shift: once we average over $u_Q$, the pair correlation of the shifted lattice equals that of $\alpha_L\Gamma$, and since $\alpha_L \to 1$, we find $D_{L, \Gamma}^{\flatlab}(t) \to 1 + (\Theta_\Gamma(t) - 1) - t^{-d/2}$. We prove Lemma~\ref{lem:curved} in Appendix~\ref{app:cube}.
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+By Lemma~\ref{lem:reduction} it suffices to prove~\eqref{eq:target}. We first prove it when $\Gamma$ has a norm floor, in three stages, and then remove this assumption. We fix such a $\Gamma$, an integer $L \ge L_0(\Gamma)$ and $\varepsilon \in (0, 1/2)$, and let $Y_N$ be the random configuration of Lemma~\ref{lem:tiling}. By~\eqref{eq:tonelli}, $m_N(s) \le \cM_s(\bE[D_N])$. We split $\bE[D_N]$ by~\eqref{eq:ED-split}, and we split the constants in~\eqref{eq:Ms} in the same proportions, $1 = \frac{L^d\,\#\cQ}{N} + \frac{m_{\res}}{N}$. This writes $\cM_s(\bE[D_N]) = \cM_s^{\main} + \cM_s^{\res}$, where
+\[
+  \cM_s^{\main} = \frac{L^d\,\#\cQ}{N}\;\cM_s\biggl(\frac{1}{L^d\,\#\cQ}\sum_{Q \in \cQ} \bE[\cE_t(\mu_Q)]\biggr)
+\]
+and $\cM_s^{\res}$ is the analogous expression for the seam cells.
+
+\emph{The seam cells do not matter.} We show $\limsup_{N \to \infty} \cM_s^{\res} \le 0$ for fixed $\Gamma$, $L$, $\varepsilon$.
+\begin{itemize}
+  \item For $0 < s < d$: by~\eqref{eq:res-cell}, $\bE[\cE_t(\mu_{S_j})] \le 1$ for every $t$, so the integrand of $\cM_s^{\res}$, namely $t^{q-1}\bigl(\frac{1}{N}\sum_j \bE[\cE_t(\mu_{S_j})] - \frac{m_{\res}}{N}\bigr)$, is nonpositive. It is also integrable, so $\cM_s^{\res}$ is finite: by~\eqref{eq:res-cell} it equals $-t^{q-1}\frac{1}{N}\sum_j \iint_{S_j \times S_j} e^{-\pi t|x - y|^2}\,d\lambda_R(x)\,d\lambda_R(y)$, each double integral is at most $1$, for $t \ge 1$ it is at most $\int_{S_j} B_N(t)\,d\lambda_R \le C\,t^{-d/2}$ by~\cite[Lemma~A.3]{Goe26}, and $0 < q < d/2$.
+  \item For $-2 < s < 0$: we set $a := 1 - s/2 \in (1, 2)$. On $(0, 1]$ we use
+  \[
+    \bE[\cE_t(\mu_{S_j})] \le \min\bigl(1, \pi t(\diam S_j)^2\bigr) \le (\pi t)^{a/2}(\diam S_j)^a;
+  \]
+  since $q - 1 + a/2 = s/4 - 1/2 > -1$, the contribution is at most $C_s\,\frac{1}{N}\sum_j (\diam S_j)^a$, and this tends to $0$ by~\eqref{eq:diam-sum}. On $[1, \infty)$ we use $\bE[\cE_t(\mu_{S_j})] \le 1$, and the contribution is at most $\frac{m_{\res}}{N}\int_1^\infty t^{q-1}\,dt = \frac{m_{\res}}{|q| N} = O_{L, \varepsilon}(R^{-1})$.
+  \item For the logarithmic energy: on $(0, 1]$ we drop the nonpositive term $-\frac{m_{\res}}{N}(1 - e^{-\pi t})$ and use $\bE[\cE_t(\mu_{S_j})] \le (\pi t)^{1/4}(\diam S_j)^{1/2}$, so the contribution is at most $C\,\frac{1}{N}\sum_j (\diam S_j)^{1/2} \to 0$. On $[1, \infty)$ we have $\bE[\cE_t(\mu_{S_j})] - (1 - e^{-\pi t}) \le e^{-\pi t}$, and the contribution is at most $\frac{m_{\res}}{N}\int_1^\infty \frac{e^{-\pi t}}{2t}\,dt = O_{L, \varepsilon}(R^{-1})$.
+\end{itemize}
+
+\emph{The limits $N \to \infty$ and $\varepsilon \to 0$.} Let $g_{L, \Gamma, \varepsilon}(t)$ be the right-hand side of~\eqref{eq:curved} for $0 < t \le 1$, and $1 + S_{L, \Gamma}(t(1+\varepsilon)^{-2}) - I_L(t(1+\varepsilon)^2)$ for $t > 1$. By~\eqref{eq:curved}, $\frac{1}{L^d}\bE[\cE_t(\mu_Q)] \le g_{L, \Gamma, \varepsilon}(t)$ for every $Q \in \cQ$ and $t > 0$. Moreover $0 \le g_{L, \Gamma, \varepsilon}(t) \le 16\pi d\,L^{d+2}\,t$ on $(0, 1]$, and $|g_{L, \Gamma, \varepsilon}(t) - 1| \le C_4(\Gamma)\,t^{-d/2}$ on $[1, \infty)$ by~\eqref{eq:large-t}, so $\cM_s(g_{L, \Gamma, \varepsilon})$ is finite and does not depend on $N$. By monotonicity of $\cM_s$, $\cM_s^{\main} \le \frac{L^d\,\#\cQ}{N}\,\cM_s(g_{L, \Gamma, \varepsilon})$. Since $\frac{L^d\,\#\cQ}{N} = 1 - \frac{m_{\res}}{N} \to 1$ and the seam cells do not matter, we find
+\begin{equation}\label{eq:step2}
+  \limsup_{N \to \infty} m_N(s) \le \cM_s(g_{L, \Gamma, \varepsilon}).
+\end{equation}
+The left-hand side does not depend on $\varepsilon$, $L$ or $\Gamma$. As $\varepsilon \to 0$, $g_{L, \Gamma, \varepsilon}(t) \to D_{L, \Gamma}^{\flatlab}(t)$ for every $t > 0$, by continuity of $S_{L, \Gamma}$ and $I_L$ and by Lemma~\ref{lem:curved}(1). The bounds above do not depend on $\varepsilon$ and give integrable majorants for all three cases of~\eqref{eq:Ms}. For $0 < s < d$ they are $t^{q-1}(1 + 16\pi d\,L^{d+2}\,t)$ on $(0, 1]$ and $C_4(\Gamma)\,t^{q-1-d/2}$ on $[1, \infty)$. For $-2 < s < 0$ they are $16\pi d\,L^{d+2}\,t^{q}$ on $(0, 1]$ and $t^{q-1}(1 + C_4(\Gamma)\,t^{-d/2})$ on $[1, \infty)$. For the logarithm they are $16\pi d\,L^{d+2} + \pi$ on $(0, 1]$ and $(C_4(\Gamma)\,t^{-d/2} + e^{-\pi t})/(2t)$ on $[1, \infty)$. Dominated convergence yields
+\begin{equation}\label{eq:step2b}
+  \limsup_{N \to \infty} m_N(s) \le \cM_s\bigl(D_{L, \Gamma}^{\flatlab}\bigr).
+\end{equation}
+
+\emph{The limit $L \to \infty$.} We split $\cM_s(D_{L, \Gamma}^{\flatlab})$ over $(0, L^{-2}]$, $[L^{-2}, 1]$ and $[1, \infty)$.
+\begin{itemize}
+  \item On $(0, L^{-2}]$, \eqref{eq:verylow} gives $\int_0^{L^{-2}} t^{q-1} D_{L, \Gamma}^{\flatlab}(t)\,dt \le \frac{C_2(\Gamma)}{q+1}\,L^{-d-s}\log^{2d}(2L) \to 0$, since $d + s > 0$. The remaining terms also tend to $0$: $\int_0^{L^{-2}} t^{q-1}\,dt = L^{-s}/q$ for $0 < s < d$, and $\int_0^{L^{-2}} \frac{1 - e^{-\pi t}}{2t}\,dt \le \frac{\pi}{2}L^{-2}$ and $\int_0^{L^{-2}} \frac{D_{L, \Gamma}^{\flatlab}(t)}{2t}\,dt \le \frac{C_2(\Gamma)}{2}L^{-d}\log^{2d}(2L)$ for the logarithm.
+  \item On $[L^{-2}, 1]$, \eqref{eq:intermediate} gives the $L$-independent majorant $C_3(\Gamma)\,t^{d/2}\log^{2d}(2t^{-1/2})$, integrable on $(0, 1]$ against $t^{q-1}\,dt$ for all $s > -2$, since $q + d/2 > 0$, and against $t^{-1}\,dt$.
+  \item On $[1, \infty)$, \eqref{eq:large-t} gives $0 \le D_{L, \Gamma}^{\flatlab}(t) \le 1 + C_4(\Gamma)\,t^{-d/2}$ and $|D_{L, \Gamma}^{\flatlab}(t) - 1| \le C_4(\Gamma)\,t^{-d/2}$. These are $L$-independent integrable majorants in all three cases.
+\end{itemize}
+By~\eqref{eq:L-limit} and dominated convergence,
+\begin{equation}\label{eq:step3}
+  \limsup_{N \to \infty} m_N(s) \le \lim_{L \to \infty} \cM_s\bigl(D_{L, \Gamma}^{\flatlab}\bigr) = \cM_s\bigl(\Theta_\Gamma - t^{-d/2}\bigr).
+\end{equation}
+This proves~\eqref{eq:target} for lattices with a norm floor.
+
+\emph{General lattices.} By Lemma~\ref{lem:floor}, we choose lattices $\Gamma_k$ with a norm floor whose generating matrices converge to a generating matrix of $\Gamma$. Then the dual generating matrices converge as well, so there are constants $r_0, C_0, c_0 > 0$ such that the shortest nonzero vectors of $\Gamma_k$ and $\Gamma_k^*$ have length at least $r_0$, and by Poisson summation we have
+\[
+  \begin{aligned}
+    0 &\le \Theta_{\Gamma_k}(t) - 1 \le C_0 e^{-c_0 t} && (t \ge 1), \\
+    0 &\le \Theta_{\Gamma_k}(t) - t^{-d/2} = t^{-d/2}\bigl(\Theta_{\Gamma_k^*}(1/t) - 1\bigr) \le C_0\,t^{-d/2} e^{-c_0/t} && (0 < t \le 1),
+  \end{aligned}
+\]
+uniformly in $k$. Since $\Theta_{\Gamma_k}(t) \to \Theta_\Gamma(t)$ for every $t > 0$, we apply dominated convergence to obtain $\cM_s(\Theta_{\Gamma_k} - t^{-d/2}) \to \cM_s(\Theta_\Gamma - t^{-d/2})$. Applying~\eqref{eq:step3} to each $\Gamma_k$, we prove~\eqref{eq:target} for $\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Let $d \in \{2, 8, 24\}$ and $\Lambda = \Lambda_d$. From~\cite[Proposition~3.3(1)]{Goe26}, we know that the $\liminf$ in~\eqref{eq:up-pos} is at least $Z_\Lambda(s)$, the $\limsup$ in~\eqref{eq:up-neg} is at most $Z_\Lambda(s)$, and the $\liminf$ in~\eqref{eq:up-log} is at least $Z'_\Lambda(0)$; these universal bounds come from the Gaussian universal optimality of $\Lambda_d$~\cite[Theorem~1.4]{CKMRV22}, \cite[Theorem~1.1]{Ope26a}. Applying Theorem~\ref{thm:upper} with $\Gamma = \Lambda$, we obtain the opposite bounds. Hence all three limits exist and equal the lattice values, which gives~\eqref{eq:exact-riesz} and~\eqref{eq:exact-log}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cryst}]
+Let $(X_N)$ be near-optimal. By Theorem~\ref{thm:exact}, the optimal energy has the lattice second-order term, so by the triangle inequality we see that $E_s(X_N)$ has it too: hence $(X_N)$ is \emph{lattice-sharp} in the sense of~\cite[Definition~3.2]{Goe26}. Applying the crystallization criterion of~\cite[Theorem~5.1]{Goe26} on $M$ for any $s > -2$, $s \neq 0$, or for the logarithmic energy, we obtain conclusions~(1)--(3).
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+In Theorem~\ref{thm:upper}, we obtain a bound in every dimension and for every lattice, whereas for the matching lower bound we need a universally optimal lattice. Two natural questions follow.
+
+\begin{openquestion}[Universality of the second-order term]\label{oq:universal}
+Let $d \ge 2$ and $-2 < s < d$, $s \neq 0$. Does the limit of $(E_s(M; N) - I_s(M) N^2)/(A^{-s/d} N^{1+s/d})$ exist for every compact extrinsically homogeneous $d$-manifold $M$, and is it independent of $M$?
+\end{openquestion}
+
+When $d \in \{2, 8, 24\}$, we answer both parts by Theorem~\ref{thm:exact}: the limit equals $Z_{\Lambda_d}(s)$. In other dimensions, we bound every limit point by Theorem~\ref{thm:upper} from above by $\inf_\Gamma Z_\Gamma(s)$ for $0 < s < d$, and from below by $\sup_\Gamma Z_\Gamma(s)$ for $-2 < s < 0$. For the opposite bound, our method needs universal optimality, which for $d \ge 2$ is known only in dimensions $2$, $8$ and $24$.
+
+\begin{openquestion}[Manifolds without symmetry]\label{oq:general}
+What is the second-order term of the optimal Riesz energy, for $-2 < s < d$, on a compact smooth submanifold that is not homogeneous?
+\end{openquestion}
+
+We use homogeneity only through the background $B_N$: it makes $\int e^{-\pi t|y - z|^2}\,d\lambda_R(z)$ independent of $y$, so we write $D_N$ as the nonnegative quantity~\eqref{eq:DN-energy}. Without homogeneity, the equilibrium measure of $M$ controls the first-order term, and since that measure need not be uniform, the reduction of Section~\ref{sec:gauss} no longer holds.
+
+Finally, we obtain error terms of the form $o(N^{1+s/d})$ without a rate. For a quantitative rate, we need quantitative versions of the limits in Section~\ref{sec:proofs} together with a quantitative form of universal optimality for the lower bound.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{Proofs for Section~\ref{sec:lattices}}\label{app:lattices}
+
+\begin{proof}[Proof of Lemma~\ref{lem:floor}]
+We fix an integer $m_0 \ge 2$ and consider the monic integer polynomial
+\begin{equation}\label{eq:poly}
+  P_{m_0}(x) := \prod_{j=1}^d (x - 2m_0 j) - 2 \in \bZ[x].
+\end{equation}
+When we expand $\prod_{j=1}^d (x - 2m_0 j)$, every non-leading coefficient is divisible by $2m_0$, hence by $2$, and the constant term $(-1)^d (2m_0)^d d!$ is divisible by $4$ since $d \ge 2$. After we subtract $2$, the constant term is $2 \bmod 4$. By Eisenstein's criterion at the prime $2$, we see that $P_{m_0}$ is irreducible over $\bQ$.
+
+We next show that all roots of $P_{m_0}$ are real. At $x_r := 2m_0 r + 1$ ($r = 0, 1, \dots, d$), the product $\prod_{j=1}^d (x_r - 2m_0 j)$ has $r$ positive and $d - r$ negative factors, so its sign is $(-1)^{d-r}$, and we check that its absolute value is at least $3$. When $r = 0$, every factor has absolute value at least $2m_0 - 1 \ge 3$. When $r = d$, the factor $j = d$ equals $1$ and the other $d - 1 \ge 1$ factors have absolute value at least $2m_0 + 1 \ge 5$. When $1 \le r \le d - 1$, the factor $j = r$ equals $1$ while the factor $j = r + 1$ has absolute value $2m_0 - 1 \ge 3$. Hence $P_{m_0}(x_r)$ has sign $(-1)^{d-r}$ for every $r$, and by the intermediate value theorem we obtain $d$ distinct real roots $\alpha_1 < \dots < \alpha_d$.
+
+Thus $K := \bQ(\alpha_1)$ is a totally real number field of degree $d$, with real embeddings $\sigma_i$ determined by $\sigma_i(\alpha_1) = \alpha_i$. Since the $\alpha_i$ are distinct, the Vandermonde matrix $E := (\alpha_i^{j-1})_{1 \le i, j \le d}$ is invertible. Given a target $B$ with $|\det B| = 1$, we use the density of $\GL_d(\bQ)$ in $\GL_d(\bR)$ to choose $Q \in \GL_d(\bQ)$ close to $E^{-1}B^{-\mathsf{T}}$. We put $\lambda := |\det(EQ)|^{-1/d}$, $A^* := \lambda E Q$, and
+\begin{equation}\label{eq:gamma-def}
+  \Gamma^* := A^* \bZ^d,
+  \qquad
+  \Gamma := (A^*)^{-\mathsf{T}} \bZ^d.
+\end{equation}
+Then $\Gamma$ has covolume $1$ and dual $\Gamma^*$, and its generating matrix $(A^*)^{-\mathsf{T}}$ is close to $B$.
+
+It remains to check~\eqref{eq:floor}. Let $D \ge 1$ be a common denominator of the entries of $Q$. A nonzero $k = A^* n \in \Gamma^*$, $n \in \bZ^d \setminus \{0\}$, has coordinates $k_i = \lambda\,\sigma_i(\gamma)$ with $\gamma := \sum_{j=1}^d (Qn)_j\,\alpha_1^{j-1} \in K \setminus \{0\}$, because $1, \alpha_1, \dots, \alpha_1^{d-1}$ is a $\bQ$-basis of $K$ and $Qn \neq 0$. Since $D\gamma$ is a nonzero algebraic integer, $|N_{K/\bQ}(D\gamma)| \ge 1$, and therefore
+\[
+  \prod_{i=1}^d |k_i| = \lambda^d\,|N_{K/\bQ}(\gamma)| = \lambda^d D^{-d}\,|N_{K/\bQ}(D\gamma)| \ge \lambda^d D^{-d} =: c_\Gamma > 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:disc}]
+Rescaling by $\alpha^{-1}$ maps $(\alpha\Gamma + x) \cap B$ to $(\Gamma + \alpha^{-1}x) \cap \alpha^{-1}B$, and $\alpha^{-1}B$ still has side lengths in $[0, T]$ because $\alpha \ge 1$. So we may assume $\alpha = 1$.
+
+We pick an even nonnegative $\eta \in C_c^\infty([-1, 1])$ with $\int \eta = 1$. With $\widehat{f}(\xi) = \int f(u) e^{-2\pi i u \cdot \xi}\,du$, there is $C_0 \ge 1$ with $|\widehat{\eta}(\xi)| \le C_0(1 + |\xi|)^{-3}$ for $\xi \in \bR$. We set $h := T^{-d} \in (0, 2^{-d}]$ and $\varphi_h(u) := \prod_{j=1}^d h^{-1}\eta(u_j/h)$, which is supported in $[-h, h]^d$, has integral $1$, and satisfies
+\begin{equation}\label{eq:phi-hat}
+  |\widehat{\varphi_h}(k)| = \prod_{j=1}^d |\widehat{\eta}(h k_j)| \le C_0^d\bigl(1 + h\|k\|_\infty\bigr)^{-3} \qquad (k \in \bR^d).
+\end{equation}
+
+Let $B^+ := \prod_j [a_j - h, b_j + h]$, whose sides are at most $T + 2h \le 2T$. Then $\bfone_B \le \bfone_{B^+} * \varphi_h$ and
+\[
+  |B^+| - |B| \le \sum_{r=1}^d \binom{d}{r}(2h)^r T^{d-r} \le (3^d - 1)\,2hT^{d-1} = 2(3^d - 1)\,T^{-1} \le 3^d.
+\]
+For the lower bound, if some side satisfies $b_{j_0} - a_{j_0} \le 2h$, then $|B| \le 2hT^{d-1} \le 1$ and the bound $\#((\Gamma + x) \cap B) \ge |B| - 1$ is trivial. Otherwise the inner box $B^- := \prod_j [a_j + h, b_j - h]$ satisfies $\bfone_{B^-} * \varphi_h \le \bfone_B$ and $|B| - |B^-| \le 3^d$.
+
+So it suffices to bound $\bigl|\sum_{v \in \Gamma}(\bfone_{\widetilde{B}} * \varphi_h)(v + x) - |\widetilde{B}|\bigr|$ for boxes $\widetilde{B}$ with sides in $[0, 2T]$. Since $\bfone_{\widetilde{B}} * \varphi_h$ is smooth with compact support and $\covol(\Gamma) = 1$, Poisson summation gives
+\begin{equation}\label{eq:poisson-box}
+  \sum_{v \in \Gamma}(\bfone_{\widetilde{B}} * \varphi_h)(v + x) - |\widetilde{B}| = \sum_{k \in \Gamma^* \setminus \{0\}} e^{2\pi i k \cdot x}\,\widehat{\bfone_{\widetilde{B}}}(k)\,\widehat{\varphi_h}(k).
+\end{equation}
+In each coordinate $|\widehat{\bfone_{[\alpha_j, \beta_j]}}(k_j)| \le \min(\beta_j - \alpha_j, (\pi|k_j|)^{-1}) \le \min(2T, |k_j|^{-1})$, so
+\begin{equation}\label{eq:box-hat}
+  |\widehat{\bfone_{\widetilde{B}}}(k)| \le \prod_{j=1}^d \min\bigl(2T, |k_j|^{-1}\bigr).
+\end{equation}
+
+We decompose $\bR$ into $I_0 := [-1/T, 1/T]$ and $I_n := \{u : 2^{n-1}/T < |u| \le 2^n/T\}$ for $n \ge 1$, put $a_n := 2^n/T$, and for $\bm = (m_1, \dots, m_d) \in \bZ_{\ge 0}^d$ consider the dyadic box $R_{\bm} := \prod_j I_{m_j}$. For $k \in R_{\bm}$ we have $\min(2T, |k_j|^{-1}) \le 2a_{m_j}^{-1}$, so
+\begin{equation}\label{eq:box-hat-dyadic}
+  |\widehat{\bfone_{\widetilde{B}}}(k)| \le 2^d \prod_{j=1}^d a_{m_j}^{-1} \qquad (k \in R_{\bm}).
+\end{equation}
+Next we count dual vectors in $R_{\bm}$. If $k \in R_{\bm} \cap (\Gamma^* \setminus \{0\})$, then $|k_j| \le a_{m_j}$ for all $j$, so~\eqref{eq:floor} forces $\prod_j a_{m_j} \ge c_\Gamma$. Suppose this holds. The set $R_{\bm}$ is a union of $2^d$ rectangles with sides at most $a_{m_1}, \dots, a_{m_d}$, one in each orthant. We cut each of them along the first coordinate into $N_{\bm} := \lfloor 2c_\Gamma^{-1}\prod_j a_{m_j}\rfloor + 1$ congruent slabs, each of volume less than $c_\Gamma/2$. Two distinct points $k, k'$ of $\Gamma^*$ in one slab would give $k - k' \in \Gamma^* \setminus \{0\}$ with $\prod_j |k_j - k'_j| < c_\Gamma$, contradicting~\eqref{eq:floor}. Hence each slab contains at most one dual point, and
+\begin{equation}\label{eq:dual-count}
+  \#\bigl(R_{\bm} \cap (\Gamma^* \setminus \{0\})\bigr) \le 2^d N_{\bm} \le \frac{3 \cdot 2^d}{c_\Gamma}\prod_{j=1}^d a_{m_j}.
+\end{equation}
+
+Let $M_0 := \lceil \log_2(T/h) \rceil = \lceil (d + 1)\log_2 T \rceil$. By~\eqref{eq:phi-hat}, \eqref{eq:box-hat-dyadic} and~\eqref{eq:dual-count}, each $R_{\bm}$ with $\max_j m_j \le M_0$ contributes at most $3 \cdot 4^d C_0^d c_\Gamma^{-1}$ to~\eqref{eq:poisson-box}. If $\max_j m_j = M_0 + r$ with $r \ge 1$, then $\|k\|_\infty > 2^{M_0 + r - 1}/T \ge 2^{r-1}/h$ on $R_{\bm}$, and~\eqref{eq:phi-hat} gives the extra factor $(1 + 2^{r-1})^{-3} \le 8 \cdot 2^{-3r}$. For fixed $r$ there are at most $d\,(M_0 + r + 1)^{d-1}$ such $\bm$. Summing over $\bm$,
+\[
+  \Biggl|\sum_{k \in \Gamma^* \setminus \{0\}} e^{2\pi i k \cdot x}\,\widehat{\bfone_{\widetilde{B}}}(k)\,\widehat{\varphi_h}(k)\Biggr|
+  \le \frac{3 \cdot 4^d C_0^d}{c_\Gamma}\Biggl[(M_0 + 1)^d + 8d\sum_{r=1}^\infty 2^{-3r}(M_0 + r + 1)^{d-1}\Biggr]
+  \le C'_1(\Gamma)\log^d(2T).
+\]
+When we add the volume errors $3^d$ between $B$ and $B^\pm$, we obtain~\eqref{eq:disc}.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:tiling}}\label{app:tiling}
+
+\emph{Cubes.} Inside each rescaled chart domain $\psi_{k, R}^{-1}(R V_k) \subset [-Ra_k, Ra_k]^d$, we keep all grid cubes $z + [0, L)^d$ ($z \in L\bZ^d$) whose closure is contained in $\psi_{k, R}^{-1}(R V_k)$ and stays at Euclidean distance at least $1$ from its boundary, and we push them forward to $M_R$ by $\psi_{k, R}$. We obtain a family $\cQ$ of disjoint sets, and since $\psi_k$ preserves volume, each has $\lambda_R$-mass exactly $L^d$. Hence $m_{\res} := \lambda_R(M_{\res}) = N - L^d\,\#\cQ$ is a nonnegative integer. Every point of $M_{\res}$ lies within chart distance $\sqrt{d}\,L + 1$ of the boundary of its chart domain, and therefore within chordal distance $O_\varepsilon(L/R)$ of $\Sigma$ after we scale back to $M$. By the seam bound of~\cite[Lemma~A.1(3)]{Goe26}, we have $m_{\res} = N \cdot O_\varepsilon(L/R) = O_{L, \varepsilon}(R^{d-1})$.
+
+For each $Q \in \cQ$, we draw $u_Q$ uniformly in $\bR^d/\alpha_L\Gamma$, independently over $Q$, and we set $P_Q^{\lat} := (\alpha_L\Gamma + u_Q) \cap [0, L)^d$ and $n_Q := \#P_Q^{\lat}$. Almost surely no point of $\alpha_L\Gamma + u_Q$ lies on $\partial[0, L]^d$. By Lemma~\ref{lem:disc} (with $T = L$ and $\alpha = \alpha_L > 1$) and~\eqref{eq:rhoL}, we have
+\[
+  |n_Q - \rho_L L^d| \le C_1\log^d(2L),
+  \qquad
+  \rho_L L^d = L^d - 2C_1\log^d(2L),
+\]
+so $r_Q := L^d - n_Q \in [C_1\log^d(2L), 3C_1\log^d(2L)]$ deterministically. Given $u_Q$, we add $r_Q$ independent uniform points $P_Q^{\add}$ in $[0, L)^d$. Then $P_Q^{\flatlab} = P_Q^{\lat} \cup P_Q^{\add}$ has exactly $L^d$ points, almost surely distinct. For any Borel set $E \subset [0, L]^d$, since $u_Q$ is uniform, we find
+\[
+  \bE\bigl[\#(P_Q^{\lat} \cap E)\bigr] = \rho_L|E|,
+  \qquad
+  \bE\bigl[\#(P_Q^{\add} \cap E)\bigr] = \bE[r_Q]\,\frac{|E|}{L^d} = (1 - \rho_L)|E|,
+\]
+where the second identity follows by conditioning on $u_Q$. Summing these two equalities, we obtain $\bE[\#(P_Q^{\flatlab} \cap E)] = |E|$. Since the chart preserves volume, when we push forward to $Q$ we have $\bE[\mu_Q] = 0$, while $\mu_Q(Q) = 0$ by construction.
+
+\emph{Seam cells.} We enclose $M_R$ in a half-open cube $W_0 = z_0 + [0, 2^J)^m$ with $2^{J-1} < \diam(M_R) + 1 \le 2^J$, so $2^J \asymp R$, and we subdivide $W_0$ dyadically down to side $1$. Working from the bottom up, in each dyadic cube $C$ of side $1$ we extract $\lfloor \lambda_R(C \cap M_{\res})\rfloor$ disjoint measurable subsets of $C \cap M_{\res}$ of mass exactly $1$ and chordal diameter at most $\sqrt{m}$, and we leave a remainder $R_C$ of mass $< 1$.
+
+At each higher level $k \ge 1$, inside every dyadic cube $C$ of side $2^k$, we collect the remainders of its $2^m$ children into a set $U_C$ of mass $< 2^m$. We extract $\lfloor \lambda_R(U_C)\rfloor \le 2^m - 1$ disjoint subsets of $U_C$ of mass exactly $1$ and diameter at most $\sqrt{m}\,2^k$, and we again leave a remainder $R_C$ of mass $< 1$. Since $\lambda_R(M_{\res}) = m_{\res}$ is an integer and every extracted cell has mass $1$, the top-level remainder has integer mass $< 1$, hence mass $0$. Thus we partition $M_{\res}$ into $m_{\res}$ disjoint cells $S_j$ of mass $1$ up to a null set, which affects neither the integrals nor the sampling.
+
+To prove~\eqref{eq:diam-sum}, we count the dyadic cubes of side $r = 2^k$ that meet $M_{\res}$. Since every point of $M_{\res}$ lies within chordal distance $O_\varepsilon(L)$ of $R\Sigma$ and $\Sigma$ is contained in finitely many smooth images of $(d-1)$-dimensional cube faces, when $r \ge L$ we cover $\Sigma$ by $O_\varepsilon((R/r)^{d-1})$ balls of radius $r/R$ and enlarge them by a constant factor. When $1 \le r < L$, we cover by $O_{L, \varepsilon}(R^{d-1})$ balls of radius $1$, which is still $O_{L, \varepsilon}((R/r)^{d-1})$ balls since $r < L$. Since each ball of radius $r$ meets $O_m(1)$ dyadic cubes of side $r$, and from each such cube we obtain $O_M(1)$ cells at level $0$ and at most $2^m$ cells at higher levels, for $a \in (0, 2)$ we obtain
+\[
+  \frac{1}{N}\sum_{j=1}^{m_{\res}} (\diam S_j)^a \le C'_{L, \varepsilon} R^{-d}\sum_{k=0}^J (R/2^k)^{d-1}(\sqrt{m}\,2^k)^a = C''_{L, \varepsilon} R^{-1}\sum_{k=0}^J (2^k)^{a - d + 1},
+\]
+which proves~\eqref{eq:diam-sum}. Since $d \ge 2$ and $a < 2$, every case tends to $0$.
+
+\emph{Independence and the two identities.} We draw $z_j$ uniformly from $\lambda_R|_{S_j}$, independently across $j$ and of all cubes. Then all summands in~\eqref{eq:decomp} are independent with mean zero, so the cross terms in $\bE[\cE_t(\mu_N - \lambda_R)]$ vanish and we obtain~\eqref{eq:ED-split} from~\eqref{eq:DN-energy}. Finally, when we expand $\cE_t(\delta_{z_j} - \lambda_R|_{S_j})$ and average over $z_j$, we find
+\[
+  \bE[\cE_t(\mu_{S_j})] = 1 - 2\iint_{S_j \times S_j} e^{-\pi t|x - y|^2}\,d\lambda_R\,d\lambda_R + \iint_{S_j \times S_j} e^{-\pi t|x - y|^2}\,d\lambda_R\,d\lambda_R,
+\]
+which is~\eqref{eq:res-cell}; from $0 \le 1 - e^{-\pi t|x - y|^2} \le \min(1, \pi t(\diam S_j)^2)$, we also obtain the upper bound. \qed
+
+\section{Proofs for Section~\ref{sec:cube}}\label{app:cube}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lowfreq}]
+We start from integration by parts on an interval. For a finite signed Borel measure $\nu$ on $[a, b]$ and $f \in C^1([a, b])$, Fubini's theorem with $F(x) := \nu([a, x])$ shows that $\int_{[a, b]} f\,d\nu = f(b)\,\nu([a, b]) - \int_a^b f'(x) F(x)\,dx$. Iterating over the coordinates of a box $B = \prod_{r=1}^d [a_r, b_r]$, we obtain, for $f \in C^\infty(B)$ and every finite signed Borel measure $\nu$ on $B$,
+\begin{equation}\label{eq:ibp-box}
+  \int_B f\,d\nu = \sum_{I \subseteq \{1, \dots, d\}} (-1)^{|I|}\int_{B_I} \bigl(\partial_{x_I} f\bigr)(x_I, b_{I^c})\,F_I^B(x_I)\,dx_I,
+\end{equation}
+where $B_I := \prod_{r \in I}[a_r, b_r]$, the point $(x_I, b_{I^c})$ has coordinates $x_r$ for $r \in I$ and $b_r$ for $r \notin I$, and $F_I^B(x_I) := \nu\bigl(\prod_{r \in I}[a_r, x_r] \times \prod_{r \notin I}[a_r, b_r]\bigr)$, with $F_\emptyset^B = \nu(B)$. We apply~\eqref{eq:ibp-box} in both variables to the kernel $k_t(x, y) := e^{-\pi t|x - y|^2} = \prod_{r=1}^d e^{-\pi t(x_r - y_r)^2}$ on boxes $B, B' \subseteq [0, L]^d$:
+\begin{equation}\label{eq:ibp-double}
+  \begin{aligned}
+    \iint_{B \times B'} k_t\,d\nu\,d\nu &= \sum_{I, J \subseteq \{1, \dots, d\}} (-1)^{|I| + |J|} \\
+    &\quad \times \int_{B_I}\int_{B'_J}\bigl(\partial_{x_I}\partial_{y_J}k_t\bigr)\bigl((x_I, b_{I^c}), (y_J, b'_{J^c})\bigr)\,F_I^B(x_I)\,F_J^{B'}(y_J)\,dy_J\,dx_I.
+  \end{aligned}
+\end{equation}
+
+\emph{Proof of~\eqref{eq:verylow}.} We take $B = B' = [0, L]^d$ and $\nu = \mu_Q^{\flatlab}$. Since $\mu_Q^{\flatlab}([0, L]^d) = 0$, every term with $I = \emptyset$ or $J = \emptyset$ vanishes. For every anchored sub-box $Q' \subseteq [0, L]^d$, Lemma~\ref{lem:disc}, \eqref{eq:rhoL} and $r_Q \le 3C_1\log^d(2L)$ give the deterministic bound
+\begin{equation}\label{eq:subbox-mass}
+  \begin{aligned}
+    |\mu_Q^{\flatlab}(Q')| &\le \bigl|\#(P_Q^{\lat} \cap Q') - \rho_L|Q'|\bigr| + r_Q + (1 - \rho_L)|Q'| \\
+    &\le 6C_1\log^d(2L).
+  \end{aligned}
+\end{equation}
+For nonempty $I, J$, the kernel integral in~\eqref{eq:ibp-double} factors over the coordinates $r = 1, \dots, d$:
+\begin{itemize}
+  \item if $r \notin I \cup J$, the factor is $e^{-\pi t(L - L)^2} = 1$;
+  \item if $r \in I \setminus J$, the factor is $\int_0^L 2\pi t(L - x_r)e^{-\pi t(L - x_r)^2}\,dx_r = 1 - e^{-\pi tL^2} \le \pi tL^2$, and symmetrically for $r \in J \setminus I$;
+  \item if $r \in I \cap J$, then $t(x_r - y_r)^2 \le tL^2 \le 1$, so $|\partial_{x_r}\partial_{y_r}e^{-\pi t(x_r - y_r)^2}| = |2\pi t - 4\pi^2t^2(x_r - y_r)^2|\,e^{-\pi t(x_r - y_r)^2} \le (2\pi + 4\pi^2)\,t$, and integrating over $[0, L]^2$ gives at most $(2\pi + 4\pi^2)\,tL^2$.
+\end{itemize}
+Since $|I \cup J| \ge 1$ and $tL^2 \le 1$, the product of the factors is at most $(2\pi + 4\pi^2)^d\,tL^2$. Multiplying by $(6C_1\log^d(2L))^2$, summing over the $(2^d - 1)^2$ pairs $(I, J)$ and dividing by $L^d$ gives~\eqref{eq:verylow}.
+
+\emph{Proof of~\eqref{eq:intermediate}.} Let $U := t^{-1/2} \in [1, L]$ and $n_0 := \lceil L/U\rceil$. We cut $[0, L)^d$ into $n_0^d$ half-open subcubes $B_\alpha$, $\alpha \in \{0, \dots, n_0 - 1\}^d$, of side $\ell := L/n_0 \in (U/2, U]$. Almost surely no point of $P_Q^{\flatlab}$ lies on a face of a subcube, so~\eqref{eq:ibp-double} applies to each pair $(\overline{B_\alpha}, \overline{B_\beta})$. For every box $B' \subseteq \overline{B_\alpha}$,
+\[
+  \begin{aligned}
+    |\mu_Q^{\flatlab}(B')| &\le \bigl|\#(P_Q^{\lat} \cap B') - \rho_L|B'|\bigr| + (1 - \rho_L)|B_\alpha| + \#(P_Q^{\add} \cap B_\alpha) \\
+    &\le C_1\log^d(4U) + 2C_1K_d\log^d(2U) + N_\alpha =: \widetilde{M}_\alpha.
+  \end{aligned}
+\]
+Here the first term uses Lemma~\ref{lem:disc} with $T = \max(2, U) \le 2U$. The second uses $(1 - \rho_L)|B_\alpha| = 2C_1\log^d(2L)(\ell/L)^d \le 2C_1K_d\log^d(2U)$, since $x^{-d}\log^d(2x)$ is decreasing on $[e/2, \infty)$ and bounded above and below by positive constants depending on $d$ on $[1, e/2]$. Finally, the third term is $N_\alpha := \#(P_Q^{\add} \cap B_\alpha)$. Given $u_Q$, $N_\alpha$ is binomial with $r_Q$ trials and success probability $(\ell/L)^d$, so its mean is $m_\alpha := r_Q(\ell/L)^d \le 3C_1K_d\log^d(2U)$ and $\bE[N_\alpha^2 \mid u_Q] \le m_\alpha + m_\alpha^2$. Hence there is $C''_1(\Gamma)$, independent of $L$, $U$ and $\alpha$, with
+\begin{equation}\label{eq:Mtilde}
+  \bE[\widetilde{M}_\alpha^2] \le C''_1(\Gamma)\log^{2d}(2U).
+\end{equation}
+
+We now apply~\eqref{eq:ibp-double} to every pair $(B_\alpha, B_\beta)$, keeping all $I, J$, including empty ones. Let $d_r(\alpha, \beta) := \max(0, |\alpha_r - \beta_r| - 1)$. Then $|x_r - y_r| \ge d_r(\alpha, \beta)\,\ell \ge \frac{1}{2}d_r(\alpha, \beta)\,U$ for $x \in B_\alpha$, $y \in B_\beta$. We use $e^{-\pi t w^2} \le e^{-\frac{\pi}{4}d_r^2}$ when $|w| \ge \frac12 d_r U$, together with $2\pi t|w|e^{-\pi tw^2} \le CU^{-1}e^{-\frac{\pi}{2}tw^2}$ and $|2\pi t - 4\pi^2t^2w^2|\,e^{-\pi tw^2} \le CU^{-2}e^{-\frac{\pi}{2}tw^2}$. Each coordinate factor in~\eqref{eq:ibp-double} is then at most $Ce^{-\frac{\pi}{8}d_r^2}$. For $r \notin I \cup J$ this is direct. For $r$ in exactly one of $I$, $J$, the integrand is at most $CU^{-1}e^{-\frac{\pi}{8}d_r^2}$ on an interval of length $\ell \le U$. For $r \in I \cap J$, the integrand is at most $CU^{-2}e^{-\frac{\pi}{8}d_r^2}$ on a square of area $\ell^2 \le U^2$. Summing over the $4^d$ pairs $(I, J)$ and using the Cauchy--Schwarz inequality with~\eqref{eq:Mtilde},
+\[
+  \bE\biggl|\iint_{B_\alpha \times B_\beta} k_t\,d\mu_Q^{\flatlab}\,d\mu_Q^{\flatlab}\biggr| \le C_d\sqrt{\bE[\widetilde{M}_\alpha^2]\,\bE[\widetilde{M}_\beta^2]}\prod_{r=1}^d e^{-\frac{\pi}{8}d_r(\alpha, \beta)^2} \le C'''_1(\Gamma)\log^{2d}(2U)\,e^{-\frac{\pi}{8}\|d(\alpha, \beta)\|_2^2}.
+\]
+We sum over $\alpha, \beta$, using $\sum_\beta e^{-\frac{\pi}{8}\|d(\alpha, \beta)\|_2^2} \le C'_d$ and $n_0^d = (L/\ell)^d \le 2^d(L/U)^d$, and divide by $L^d$:
+\[
+  D_{L, \Gamma}^{\flatlab}(t) \le 2^d C'_d C'''_1(\Gamma)\,U^{-d}\log^{2d}(2U) = C_3(\Gamma)\,t^{d/2}\log^{2d}(2t^{-1/2}). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:curved}]
+For a cube $Q \in \cQ$, curved or flat, we write $\nu_Q := \sum_{x \in P_Q}\delta_x$, so that $\mu_Q = \nu_Q - \lambda_Q$, $\bE[\nu_Q] = \lambda_Q$ and $\mu_Q(Q) = 0$. Expanding $\cE_t(\nu_Q - \lambda_Q)$ and using $\bE[\nu_Q] = \lambda_Q$ gives
+\begin{equation}\label{eq:cube-energy}
+  \frac{1}{L^d}\bE[\cE_t(\mu_Q)] = 1 + \frac{1}{L^d}\bE\Biggl[\sum_{\substack{x, y \in P_Q \\ x \neq y}} e^{-\pi t|x - y|^2}\Biggr] - \frac{1}{L^d}\iint_{Q \times Q} e^{-\pi t|x - y|^2}\,d\lambda_Q\,d\lambda_Q.
+\end{equation}
+On the flat cube this reads $D_{L, \Gamma}^{\flatlab}(t) = 1 + S_{L, \Gamma}(t) - I_L(t)$. On a curved cube, the chart preserves volume and changes distances by a factor between $(1+\varepsilon)^{-1}$ and $1 + \varepsilon$. Inserting this into~\eqref{eq:cube-energy} yields the second bound in~\eqref{eq:curved}. For the first bound, $\mu_Q(Q) = 0$ allows us to replace $e^{-\pi t|x - y|^2}$ by $e^{-\pi t|x - y|^2} - 1$. Since $\diam(Q) \le 2\sqrt{d}\,L$ and $|\mu_Q|(Q) \le 2L^d$,
+\[
+  \frac{1}{L^d}\cE_t(\mu_Q) \le \frac{1}{L^d}\iint \pi t|x - y|^2\,d|\mu_Q|\,d|\mu_Q| \le \frac{1}{L^d}(2L^d)^2 \cdot 4\pi d L^2 t = 16\pi d\,L^{d+2}\,t,
+\]
+which proves part~(1).
+
+For part~(2), let $u \ge \frac{4}{9}$. This covers $u = t(1+\varepsilon)^{-2}$ and $u = t$ for $t \ge 1$ and $\varepsilon < 1/2$. We split $S_{L, \Gamma}(u)$ according to the types of the two points.
+\begin{itemize}
+  \item \emph{Two lattice points.} Since $u_Q$ is uniform,
+  \begin{equation}\label{eq:latlat}
+    \frac{1}{L^d}\bE\Biggl[\sum_{\substack{x, y \in P_Q^{\lat} \\ x \neq y}} e^{-\pi u|x - y|^2}\Biggr] = \rho_L\sum_{v \in \alpha_L\Gamma \setminus \{0\}}\frac{|[0, L]^d \cap ([0, L]^d - v)|}{L^d}\,e^{-\pi u|v|^2}.
+  \end{equation}
+  Since $\alpha_L \ge 1$, this is at most $\sum_{w \in \Gamma \setminus \{0\}} e^{-\pi u|w|^2} \le C'_4(\Gamma)\,e^{-c_4(\Gamma)u} \le C''_4(\Gamma)\,u^{-d/2}$.
+  \item \emph{A lattice point and an added point.} Given $u_Q$, each added point is uniform in $[0, L]^d$, so $\bE[e^{-\pi u|x - y|^2} \mid u_Q] \le L^{-d}u^{-d/2}$ for each lattice point $x$. Summing over at most $L^d$ lattice points and $r_Q$ added points, in both orders, gives at most
+  \begin{equation}\label{eq:latadd}
+    \frac{2}{L^d}\cdot L^d \cdot \frac{3C_1\log^d(2L)}{L^d}\,u^{-d/2} = \frac{6C_1\log^d(2L)}{L^d}\,u^{-d/2}.
+  \end{equation}
+  \item \emph{Two added points.} Each of the $r_Q(r_Q - 1)$ ordered pairs is a pair of independent uniform points, which gives at most
+  \begin{equation}\label{eq:addadd}
+    \frac{1}{L^d}\,\bigl(3C_1\log^d(2L)\bigr)^2\,\frac{u^{-d/2}}{L^d} = \frac{9C_1^2\log^{2d}(2L)}{L^{2d}}\,u^{-d/2}.
+  \end{equation}
+\end{itemize}
+Finally $0 \le I_L(v) \le \int_{\bR^d} e^{-\pi v|w|^2}\,dw = v^{-d/2}$ for $v > 0$. Combining these bounds with $u \ge \frac49 t$ and $v = t(1+\varepsilon)^2 \ge t$ gives~\eqref{eq:large-t}.
+
+For part~(3), we fix $t > 0$ and let $L \to \infty$ in $D_{L, \Gamma}^{\flatlab}(t) = 1 + S_{L, \Gamma}(t) - I_L(t)$. In~\eqref{eq:latlat} with $u = t$ we write $v = \alpha_L w$, $w \in \Gamma \setminus \{0\}$. Since $\rho_L \to 1$, $\alpha_L \to 1$, $|[0, L]^d \cap ([0, L]^d - \alpha_L w)|/L^d = \prod_r (1 - \alpha_L|w_r|/L)_+ \to 1$, and each term is at most $e^{-\pi t|w|^2}$, dominated convergence sends the lattice sum to $\Theta_\Gamma(t) - 1$. The bounds~\eqref{eq:latadd} and~\eqref{eq:addadd} tend to $0$. With $w = x - y$,
+\[
+  I_L(t) = \int_{[-L, L]^d}\prod_{r=1}^d\Bigl(1 - \frac{|w_r|}{L}\Bigr)e^{-\pi t|w|^2}\,dw \longrightarrow \int_{\bR^d} e^{-\pi t|w|^2}\,dw = t^{-d/2}.
+\]
+Hence $D_{L, \Gamma}^{\flatlab}(t) \to 1 + (\Theta_\Gamma(t) - 1) - t^{-d/2} = \Theta_\Gamma(t) - t^{-d/2}$.
+\end{proof}
+
+{\footnotesize\raggedright
+\begin{thebibliography}{CKMRV22}
+\setlength{\itemsep}{0pt plus 0.2pt}
+
+\bibitem[BGHM26]{BGHM26}
+C.~Beltr\'an, C.~Giannitsi, D.~P.~Hardin, and R.~W.~Matzke, \emph{Asymptotics for Riesz and logarithmic energy on compact submanifolds}, \arxiv{2612.00172v1} (2026).
+
+\bibitem[BS18]{BS18}
+L.~B\'etermin and E.~Sandier, \emph{Renormalized energy and asymptotic expansion of optimal logarithmic energy on the sphere}, Constr.\ Approx.\ \textbf{47} (2018), no.~1, 39--74, \doi{10.1007/s00365-016-9357-z}, \arxiv{1404.4485}.
+
+\bibitem[BHS12]{BHS12}
+J.~S.~Brauchart, D.~P.~Hardin, and E.~B.~Saff, \emph{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere}, Contemp.\ Math.\ \textbf{578} (2012), 31--61, \doi{10.1090/conm/578/11483}, \arxiv{1202.4037v1}.
+
+\bibitem[CKMRV22]{CKMRV22}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ (2) \textbf{196} (2022), no.~3, 983--1082, \doi{10.4007/annals.2022.196.3.3}, \arxiv{1902.05438v3}.
+
+\bibitem[Fro76]{Fro76}
+K.~K.~Frolov, \emph{Upper error bounds for quadrature formulas on function classes}, Dokl.\ Akad.\ Nauk SSSR \textbf{231} (1976), no.~4, 818--821; English transl., Soviet Math.\ Dokl.\ \textbf{17} (1976), 1665--1669.
+
+\bibitem[Goe26]{Goe26}
+D.~Goel, \emph{Gruber's hexagonal conjecture holds on spheres and fails on disks}, preprint, 2026, \url{https://github.com/david44hello/paper_spherical-crystallization}
+
+\bibitem[Gru00]{Gru00}
+P.~M.~Gruber, \emph{In many cases optimal configurations are almost regular hexagonal}, Rend.\ Circ.\ Mat.\ Palermo (2) Suppl.\ \textbf{65} (2000), 121--145.
+
+\bibitem[HSSS17]{HSSS17}
+D.~P.~Hardin, E.~B.~Saff, B.~Simanek, and Y.~Su, \emph{Next order energy asymptotics for Riesz potentials on flat tori}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017} (2017), no.~12, 3529--3556, \doi{10.1093/imrn/rnw049}, \arxiv{1511.01552}.
+
+\bibitem[Kit26a]{Kit26a}
+K.~Kitamura, \emph{Next-order Riesz and logarithmic energy on spheres of dimensions 2, 8 and 24}, preprint, 2026, \url{https://github.com/KitaKen1/riesz-energy-spheres}
+
+\bibitem[Ope26a]{Ope26a}
+OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, preprint, September~26, 2026, \url{https://github.com/openai/math}
+
+\bibitem[Ope26b]{Ope26b}
+OpenAI, \emph{Universal optimality of the triangular lattice}, preprint, September~23, 2026, \url{https://github.com/openai/math}
+
+\bibitem[PS20]{PS20}
+M.~Petrache and S.~Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~7, 3047--3057, \doi{10.1090/proc/15003}, \arxiv{1908.09714v3}.
+
+\bibitem[Skr94]{Skr94}
+M.~M.~Skriganov, \emph{Constructions of uniform distributions in terms of geometry of numbers}, Algebra i Analiz \textbf{6} (1994), no.~3, 200--230; English transl., St.\ Petersburg Math.\ J.\ \textbf{6} (1995), no.~3, 635--664.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,13 +1,15 @@
 # Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.12` (December 16, 2026)  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/UESTK.LMYMW  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25542462  
 **Preprint (Hexagon):** [hexagon:2612.02884](https://hexagonmath.org/2612.02884)  
 **Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783)
 
-This repository contains the frozen manuscript (`v1.12`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24*.
 
-**Companion paper:** *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks* (`v1.17`), [`david44hello/paper_spherical-crystallization`](https://github.com/david44hello/paper_spherical-crystallization), Hexagon [2612.02883](https://hexagonmath.org/2612.02883), Zenodo [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764). Both repositories carry the same byte-identical shared `lean/` formalization.
+**Companion paper:** *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks*, [`david44hello/paper_spherical-crystallization`](https://github.com/david44hello/paper_spherical-crystallization), Hexagon [2612.02883](https://hexagonmath.org/2612.02883), Zenodo [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764). Both repositories carry the same byte-identical shared `lean/` formalization.
 
 ## Summary
 
@@ -21,18 +23,18 @@ Let `M ⊂ R^m` be a compact smooth `d`-dimensional extrinsically homogeneous su
 
 | Path | Description |
 | --- | --- |
-| `paper/goel_161B_homogeneous_energies_v1.12.pdf` | Frozen `v1.12` manuscript PDF (18 pages) |
-| `paper/goel_161B_homogeneous_energies_v1.12.tex` | Public LaTeX source for `v1.12` (with `paper/fig1_landscape_B_v2.pdf` and `paper/fig1_tiling_B_v2.pdf`) |
+| `paper/riesz_energy_homogeneous_manifolds_v2.pdf` | Frozen `v2` manuscript PDF (18 pages) |
+| `paper/riesz_energy_homogeneous_manifolds_v2.tex` | Public LaTeX source for `v2` (with `paper/fig1_landscape_B_v2.pdf` and `paper/fig1_tiling_B_v2.pdf`) |
 | `lean/` | Shared pure-Mathlib Lean 4 (`v4.35.0`, `module` mode) formalization (10 frozen comparator targets `T01`–`T10` + non-vacuity witnesses `NV`, checked with `lake comparator` using `nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, metadata, and frozen Lean statement files |
 
-## Lean 4 Verification Scope & Manuscript Crosswalk (`v1.12`)
+## Lean 4 Verification
 
-- **Verified deductions:** We verify in Lean 4 the deductions of Theorem 1.2 (`T06`), Corollary 1.3 (`T07` part 1, `T08`, `T09` part 1), Lemma 2.1 (`T02`), and Lemmas 3.1–3.2 (`T05`) as frozen comparator targets, together with Theorem 1.1 as three kernel-checked internal lemmas (`optRiesz_upper_subcrit`, `optRiesz_lower_neg`, `optLog_upper` in `lean/SphericalCrystallization/Theorems/T06_SubcriticalLog.lean`) of the same checked development.
-- **Explicit hypotheses (zero custom axioms):** All 11 audited declarations depend strictly on `[propext, Classical.choice, Quot.sound]`. Lemmas 3.1 and 3.2 (`T05`) use zero external hypotheses and zero manifold data. The geometric hypotheses on `M` are packaged in the `HomogeneousManifold` structure (chart and normal-coordinate estimates of companion paper Sections 2 and 5); Theorem 1.1 uses no other hypothesis. Theorem 1.2 also uses `GaussianUniversalOptimality` (`OpenAI 2026` Thm. 1.1 for `d = 2`; `CKMRV 2022` Thm. 1.4 for `d ∈ {8, 24}`), and Corollary 1.3 in addition uses `GaussianPeriodicUniqueness` (`CKMRV 2022` Thm. 1.4 / Cor. 1.5, in `d ∈ {8, 24}` only; `d = 2` uniqueness is proved unconditionally in `T07`).
-- **Explicit boundaries:** The flat Clifford torus `T^2 ⊂ R^4` is verified as a full `HomogeneousManifold 2 4` instance, and concrete `A_2` and `E_8` witnesses are constructed (`NV`). No `HomogeneousManifold` instance is constructed for `S^2`, and the Leech lattice `Λ_24` is not formalized.
+Lean 4 source: https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v1.12/lean (checked with `lake comparator` using `nanoda` 0.4.32). 2 of 10 checked statements are proved unconditionally (Lemmas 3.1 and 3.2, and Proposition 1.5 of the companion paper, which shares this Lean code), and 8 (including Theorem 1.2, Corollary 1.3, and Lemma 2.1, with Theorem 1.1 as an internal step) are proved from the geometric estimates for the manifold in Sections 2, 4, and 5 of the companion paper, proved there by hand, and in part from the Gaussian universal optimality and periodic uniqueness theorems and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Theorem 1.2, Corollary 1.3, and Lemma 2.1 are not formalized as stated.
 
-| Paper B (`v1.12`) Statement | Lean Target / Declaration | Status |
+Statement by statement:
+
+| Statement in this paper | Lean Target / Declaration | Status |
 | --- | --- | --- |
 | Theorem 1.1 (`thm:upper`, eqs. (1.4)–(1.6)) | Internal kernel-checked lemmas `optRiesz_upper_subcrit`, `optRiesz_lower_neg`, `optLog_upper` in `T06_SubcriticalLog.lean` | `PROVED GIVEN` (`HomogeneousManifold` data only; zero `GaussianUniversalOptimality`) |
 | Theorem 1.2 (`thm:exact`, eqs. (1.7)–(1.8)) | `T06` (`t06_double_box_ibp_and_subcritical_log_asymptotics`) | `PROVED GIVEN` (`HomogeneousManifold` data + `GaussianUniversalOptimality`) |
