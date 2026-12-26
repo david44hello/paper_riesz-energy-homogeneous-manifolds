@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "spherical_crystallization",
+ "name": "riesz_energy_homogeneous_manifolds",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

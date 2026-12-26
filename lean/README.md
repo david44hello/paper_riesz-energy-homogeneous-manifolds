@@ -1,49 +1,45 @@
-# Lean 4 Formalization: Spherical Crystallization and Homogeneous-Manifold Riesz & Logarithmic Energies
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-Pure Lean 4 / Mathlib (`v4.35.0`, `module` mode) formalization shared by two companion manuscripts by Dave Goel:
+All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
 
-1. *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks* (`v1.17`, [`david44hello/paper_spherical-crystallization`](https://github.com/david44hello/paper_spherical-crystallization))
-2. *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24* (`v1.12`, [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds))
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda | an independent proof checker agrees with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
 
-## How to Verify
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_riesz-energy-homogeneous-manifolds/
+<!-- LIVE-LINKS-END -->
 
-From this `lean/` directory, run the end-to-end verification script:
+# Lean 4 formalization: Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24
+
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds).
+
+Theorem numbers as in version 2 of the paper.
+
+This folder proves Theorem 1.1, Theorem 1.2, and Corollary 1.3 (parts 1, 2, and 3) of the paper — five compared theorems in Lean. Three supporting facts on the setting of Section 1.1 (analytic continuation, Poisson summation, and derivative at zero of the Epstein zeta function; existence of the Leech lattice; and the unit sphere example) are also proved without external hypotheses in the library (`SphericalCrystallization/MainTheorems.lean`).
+
+- **No step of the paper is assumed. Theorem 1.1 (every dimension $d \ge 2$ and every covolume-1 lattice $\Gamma$) and all $d = 2$ results in Theorem 1.2 and Corollary 1.3 use no external theorem hypotheses.**
+- Two published results of others are passed as explicit theorem inputs (not formalized in Lean, and not custom Lean axioms) for $d = 8$ and $d = 24$ only: `GaussianUniversalOptimality` (Cohn, Kumar, Miller, Radchenko, and Viazovska, Ann. of Math. 196 (2022), Theorem 1.4 — used in Theorem 1.2 and Corollary 1.3 (1) and (2)) and `GaussianPeriodicUniqueness` (the same paper, Corollary 1.5 — used only in Corollary 1.3 (2)). For $d = 2$, Gaussian universal optimality of the triangular lattice among periodic configurations of density 1 is proved without external hypotheses inside this library.
+- All proofs use only Lean's three standard axioms.
+- Not formalized: that a shortest path is unique below the injectivity radius (so the inverse exponential map is any choice of initial velocities of constant-speed shortest paths), that the singularity of the Epstein zeta function at $s = d$ is a simple pole or its residue, the numerical plots in Figure 2(b)–(c), and the open questions and remarks of Section 7.
+- The one file with open proofs is `RegistryChallenge.lean`. It states the five compared theorems for an independent check with `lake comparator`.
+- The files in `SphericalCrystallization/External` are by other authors: three from [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and the 225 files in `SphericalCrystallization/External/Triangular` from [openai/math](https://github.com/openai/math). `../NOTICE` has the details.
+
+Footnote 2 of the frozen version 2 manuscript describes an earlier Lean development at tag `v1.12`; this folder supersedes it with the five compared theorems (plus three supporting setting theorems proved in the library) listed in [WHAT_TO_READ.md](WHAT_TO_READ.md) and `CLAIM_MAP.tsv`.
+
+Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). `CLAIM_MAP.tsv` has one line on the scope of each statement.
+
+## How to check it
+
+Install Lean 4 with `elan` and run, in this folder:
 
 ```bash
 ./scripts/check.sh
+lake comparator --config comparator.json
 ```
 
-This checks the frozen statement SHA-256 digests (`FROZEN_STATEMENTS_SHA256SUMS`), runs the banned-word scan (`sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `extern`, `csimp`, `debug.skipKernelTC`), builds the full library and comparator entry points (`lake build` and `lake build Challenge Solution`), and confirms that all 11 audited declarations in `PrintAxioms.lean` depend strictly on `[propext, Classical.choice, Quot.sound]`.
+The script scans the sources, builds the library, the challenge and the solution, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. The comparator checks that the library proves exactly the statements of `RegistryChallenge.lean`.
 
-To replay the frozen comparator check with `lake comparator` (verified with `nanoda 0.4.32`), run `lake comparator` from this `lean/` directory against `comparator.json`.
-
-## Architecture
-
-- `SphericalCrystallization/Core/Basic.lean`: Core definitions (`UnitLattice`, `triangularLattice`, `e8Lattice`, `IsMagicLattice`, `thetaSeries`, `epsteinZeta`, `epsteinZetaDerivZero`, `rieszEnergy`, `logEnergy`, `optRieszEnergy`, `optLogEnergy`, `NearOptimalRiesz`, `NearOptimalLog`, `HomogeneousManifold`, `IsGruberGood`, `IsGruberGoodPair`, `l2CapDiscrepancySq`, `closedUnitDisk`, `rieszDiskMeasure`, and explicit external prior hypotheses `GaussianUniversalOptimality` and `GaussianPeriodicUniqueness`). Uses targeted `Mathlib.*` imports only.
-- `SphericalCrystallization/Theorems/`: Complete proofs of all 10 compared targets (`T01`–`T10`) plus non-vacuity witnesses (`NonVacuity_CliffordTorus.lean`, `NonVacuity.lean`), using targeted `Mathlib.*` imports via `Theorems/Prelude.lean`.
-- `comparator/Challenge.lean`: Frozen signatures for all 10 compared targets (`t01`–`t10`).
-- `comparator/Solution.lean`: Solution entry point importing `SphericalCrystallization`.
-- `PrintAxioms.lean`: Public `#check` and `#print axioms` audit covering all 10 compared targets plus `nv_lattice_and_manifold_witnesses`.
-- `CLAIM_MAP.tsv`: Target-by-target crosswalk to Paper A (`v1.17`) and Paper B (`v1.12`) with explicit `PROVED` vs `PROVED GIVEN` status labels.
-- `scripts/check.sh`: End-to-end verification script checking frozen SHA-256 hashes, banned-word scan, full build (`lake build`, `lake build Challenge Solution`), and axiom purity (`[propext, Classical.choice, Quot.sound]`).
-
-## Scope & Non-Vacuity Witnesses
-
-- All geometric inputs on compact smooth extrinsically homogeneous submanifolds (bi-Lipschitz chart atlases, tangent-graph bounds, Ahlfors regularity, short-chord geodesic equivalence, and normal-coordinate radial averaging, shift invariance, and recentering) are packaged in the `HomogeneousManifold` structure. Applications to arbitrary smooth homogeneous manifolds rely on the manuscript's construction of these geometric data.
-- `nv_lattice_and_manifold_witnesses` supplies concrete unconditional witnesses for `IsMagicLattice 2 triangularLattice` (`A_2`), `IsMagicLattice 8 e8Lattice` (`E_8`), a full `HomogeneousManifold 2 4` instance for the flat Clifford torus `T^2 ⊂ R^4` (volume `4π^2`), and selected checks for `S^2` (compactness, nonemptiness, `unitBallVol 2 = π`, and `stolarskyKappa 2 = 1 / 4`). No `HomogeneousManifold` instance is constructed for `S^2` in Lean, and no explicit Leech lattice (`Λ_24`) is constructed here.
-- In `t04_critical_and_hypersingular_asymptotics`, the `S^2` specialization proves `unitBallVol 2 = π`, leading coefficient `1 / 4`, and the 1D height integral `(1/2) ∫_{-1}^1 (√(2(1-t)))^(-s) dt = 2^(1 - s) / (2 - s)` (`0 < s < 2`); the identification of this height integral with the two-point area integral `I_s(S^2)` and the explicit Stieltjes-constant evaluation of `C_{2,2}(S^2)` lie outside that signature. The critical remainder proved is `o(N^2)`.
-- In `t02_exact_mellin_identities_and_pole_cancellation`, the pole-cancellation limit as `s -> d` is formalized as the real limit from below (`s -> d^-`).
-- In `T06_SubcriticalLog.lean`, Paper B's Theorem 1.1 (upper/lower bounds for an arbitrary covolume-one lattice in any dimension `d >= 2`) is proved as three kernel-checked internal lemmas (`optRiesz_upper_subcrit`, `optRiesz_lower_neg`, `optLog_upper`) using `HomogeneousManifold` data alone (no `GaussianUniversalOptimality` hypothesis).
-
-## External Prior Inputs
-
-Zero custom axioms (`axiom` declarations) are used. The two published Euclidean Gaussian universal optimality inputs cited in the manuscripts appear purely as explicit theorem hypotheses:
-
-1. `GaussianUniversalOptimality`: Euclidean Gaussian universal optimality of `Λ_d` among periodic density-one configurations (OpenAI 2026, Theorem 1.1 for `d = 2`; Cohn–Kumar–Miller–Radchenko–Viazovska 2022, Theorem 1.4 for `d ∈ {8, 24}`).
-2. `GaussianPeriodicUniqueness`: Uniqueness of `Λ_d` among unit-covolume lattices minimizing Gaussian theta energy (Cohn–Kumar–Miller–Radchenko–Viazovska 2022, Theorem 1.4 & Corollary 1.5; used only in dimensions `d ∈ {8, 24}`, never in `d = 2`, where uniqueness of `A_2` is proved unconditionally via binary quadratic-form reduction in `t07`).
-
-Targets `t05`, `t07` (parts 2–4 including `d = 2` lattice uniqueness), `t09` (parts 2–4), `t10` (Paper A Proposition 1.5 on the closed unit disk), and `nv_lattice_and_manifold_witnesses` require zero external hypotheses and zero `HomogeneousManifold` data. Targets `t01` (row-integral and Bochner parts) and `t02` (continuous Mellin terms) require `HomogeneousManifold` geometric data but zero external Gaussian hypotheses.
-
-## License
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.
