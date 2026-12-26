@@ -1,0 +1,20 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository contains files of other authors, all licensed under the Apache License 2.0 (see LICENSE):
+
+1. lean/SphericalCrystallization/External/AreaFormula.lean, NormDet.lean and HaarLipschitz.lean are
+   TauCeti/MeasureTheory/Function/AreaFormula.lean, TauCeti/Analysis/InnerProductSpace/NormDet.lean and
+   TauCeti/MeasureTheory/Measure/Haar/Lipschitz.lean of https://github.com/TauCetiProject/TauCeti
+   (tag v4.35.0+patch1, commit 040e460d13a512f97280ca701265d75f71114490), Copyright (c) 2026 The Tau Ceti
+   contributors. Only the import lines were changed.
+
+2. The files in lean/SphericalCrystallization/External/Triangular are the files in lean/OAI/Analysis/Triangular of
+   https://github.com/openai/math (commit 25d68c071b4859f800ddbe07a3d51f37830104d2) that the theorem
+   gaussian_energy_bound needs, 225 files, licensed under the Apache License 2.0. The import lines were changed, the
+   files were made modules, and one proof was adapted to Lean's module system. The base operations on intervals in
+   Certificate/WaveIntervals.lean (sum, difference, product, division by a natural number, finite sum, exponential)
+   were written in a faster form, with a proof that they give the same values. Finite sums and matrix products of
+   intervals are stated for the index types Fin n in place of any finite type, and the proofs that use the operations
+   were adapted. The tables are written as table![...] in place of ![...], with the same entries. The files prove the
+   universal optimality of the triangular lattice, Theorem 1.1 of the preprint "An atomic certificate for
+   triangular-lattice universal optimality".

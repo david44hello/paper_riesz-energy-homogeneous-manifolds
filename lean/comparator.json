@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SphericalCrystallization.theorem_1_1_upper_bounds",
+    "SphericalCrystallization.theorem_1_2_exact_second_order",
+    "SphericalCrystallization.corollary_1_3_uniform_distribution",
+    "SphericalCrystallization.corollary_1_3_local_crystallization",
+    "SphericalCrystallization.corollary_1_3_hexagonal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
