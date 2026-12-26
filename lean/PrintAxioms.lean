@@ -1,0 +1,28 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SphericalCrystallization
+
+#check @SphericalCrystallization.epstein_zeta_continuation
+#print axioms SphericalCrystallization.epstein_zeta_continuation
+
+#check @SphericalCrystallization.leech_lattice_exists
+#print axioms SphericalCrystallization.leech_lattice_exists
+
+#check @SphericalCrystallization.unit_sphere_is_homogeneous_manifold
+#print axioms SphericalCrystallization.unit_sphere_is_homogeneous_manifold
+
+#check @SphericalCrystallization.theorem_1_1_upper_bounds
+#print axioms SphericalCrystallization.theorem_1_1_upper_bounds
+
+#check @SphericalCrystallization.theorem_1_2_exact_second_order
+#print axioms SphericalCrystallization.theorem_1_2_exact_second_order
+
+#check @SphericalCrystallization.corollary_1_3_uniform_distribution
+#print axioms SphericalCrystallization.corollary_1_3_uniform_distribution
+
+#check @SphericalCrystallization.corollary_1_3_local_crystallization
+#print axioms SphericalCrystallization.corollary_1_3_local_crystallization
+
+#check @SphericalCrystallization.corollary_1_3_hexagonal
+#print axioms SphericalCrystallization.corollary_1_3_hexagonal
