@@ -93,9 +93,10 @@ Let $M$ be a compact smooth $d$-dimensional submanifold of Euclidean space whose
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-16, 12:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25290784}{doi:10.5281/zenodo.25290784} (latest \href{https://doi.org/10.5281/zenodo.25290783}{25290783}) $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v1.12}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02884}{Hexagon 2612.02884}
-\item \textbf{2026-12-22, 20:24 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542462}{doi:10.5281/zenodo.25542462} $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 20:48 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542462}{doi:10.5281/zenodo.25542462} $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v2}{GitHub v2}
+\item \textbf{2026-12-26, 04:05 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25646307}{doi:10.5281/zenodo.25646307} $\cdot$ \href{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/v1.12/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 2 of 10 checked statements are proved unconditionally (Lemmas~3.1 and~3.2, and Proposition~1.5 of the companion paper~\cite{Goe26}, which shares this Lean code), and 8 (including Theorem~1.2, Corollary~1.3, and Lemma~2.1, with Theorem~1.1 as an internal step) are proved from the geometric estimates for the manifold in Sections~2, 4, and~5 of the companion paper, proved there by hand, and in part from the Gaussian universal optimality and periodic uniqueness theorems~\cite{CKMRV22,Ope26a} and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Theorem~1.2, Corollary~1.3, and Lemma~2.1 are not formalized as stated.}
+\footnotetext[2]{\raggedright\urlstyle{same}Lean~4 source: \url{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
@@ -338,7 +339,7 @@ Here $\alpha_L \Gamma$ has density $\rho_L < 1$. By Lemma~\ref{lem:disc}, a cube
 \begin{lemma}[Random tiling]\label{lem:tiling}
 Let $\varepsilon \in (0, 1/2)$, let $\Gamma$ have a norm floor, and let $L \ge L_0(\Gamma)$ be an integer. For all sufficiently large $N$ there is a random configuration $Y_N = \{y_1, \dots, y_N\} \subset M_R$ of almost surely distinct points with the following properties, where $\mu_N := \sum_i \delta_{y_i}$.
 \begin{enumerate}
-  \item \emph{Decomposition.} There are a family $\cQ$ of disjoint subsets $Q \subset M_R$ and a partition of the rest $M_{\res} := M_R \setminus \bigcup_{Q \in \cQ} Q$ into cells $S_1, \dots, S_{m_{\res}}$, such that
+  \item \emph{Decomposition.} There are a family $\cQ$ of disjoint subsets $Q \subset M_R$ and a partition of the rest $M_{\res} := M_R \setminus \bigcup_{Q \in \cQ} Q$ (up to a null set) into cells $S_1, \dots, S_{m_{\res}}$, such that
   \begin{equation}\label{eq:decomp}
     \mu_N - \lambda_R = \sum_{Q \in \cQ} \mu_Q + \sum_{j=1}^{m_{\res}} \mu_{S_j},
   \end{equation}
@@ -389,7 +390,7 @@ Let $d \ge 2$, let $\Gamma$ have a norm floor, and let $L \ge L_0(\Gamma)$. Ther
 \end{align}
 \end{lemma}
 
-Here is how the argument works. Since the Gaussian kernel factors as $\prod_r e^{-\pi t (x_r - y_r)^2}$, when we integrate by parts in every coordinate in both variables, we turn $\cE_t(\mu)$ into a sum of integrals of mixed kernel derivatives against box masses $\mu(\prod_r [0, x_r])$. By Lemma~\ref{lem:disc}, these masses are deterministically $O(\log^d L)$. When $t \le L^{-2}$, each derivative gains a factor $tL^2$, while the terms with no derivatives vanish since $\mu_Q(Q) = 0$. When $L^{-2} \le t \le 1$, we subdivide the cube into subcubes of side about $t^{-1/2}$ and run the same argument on pairs of subcubes, whose interaction decays like a Gaussian in their separation. Figure~\ref{fig:tiling}(b)--(c) compares the Frolov lattice with $\mathbb{Z}^2$; we prove Lemma~\ref{lem:lowfreq} in Appendix~\ref{app:cube}.
+Here is how the argument works. Since the Gaussian kernel factors as $\prod_r e^{-\pi t (x_r - y_r)^2}$, when we integrate by parts in every coordinate in both variables, we turn $\cE_t(\mu)$ into a sum of integrals of mixed kernel derivatives against box masses $\mu(\prod_r [0, x_r])$. By Lemma~\ref{lem:disc}, these masses are deterministically $O(\log^d L)$. When $t \le L^{-2}$, each coordinate differentiated in either or both variables contributes a factor $O(tL^2)$ after integration, while the terms with no derivatives vanish since $\mu_Q(Q) = 0$. When $L^{-2} \le t \le 1$, we subdivide the cube into subcubes of side about $t^{-1/2}$ and run the same argument on pairs of subcubes, whose interaction decays like a Gaussian in their separation. Figure~\ref{fig:tiling}(b)--(c) compares the Frolov lattice with $\mathbb{Z}^2$; we prove Lemma~\ref{lem:lowfreq} in Appendix~\ref{app:cube}.
 
 Next we compare curved cubes with the flat cube, bound large $t$, and compute the limit as $L \to \infty$. We set
 \begin{equation}\label{eq:S-I}
@@ -488,7 +489,7 @@ In Theorem~\ref{thm:upper}, we obtain a bound in every dimension and for every l
 Let $d \ge 2$ and $-2 < s < d$, $s \neq 0$. Does the limit of $(E_s(M; N) - I_s(M) N^2)/(A^{-s/d} N^{1+s/d})$ exist for every compact extrinsically homogeneous $d$-manifold $M$, and is it independent of $M$?
 \end{openquestion}
 
-When $d \in \{2, 8, 24\}$, we answer both parts by Theorem~\ref{thm:exact}: the limit equals $Z_{\Lambda_d}(s)$. In other dimensions, we bound every limit point by Theorem~\ref{thm:upper} from above by $\inf_\Gamma Z_\Gamma(s)$ for $0 < s < d$, and from below by $\sup_\Gamma Z_\Gamma(s)$ for $-2 < s < 0$. For the opposite bound, our method needs universal optimality, which for $d \ge 2$ is known only in dimensions $2$, $8$ and $24$.
+When $d \in \{2, 8, 24\}$, we answer both parts by Theorem~\ref{thm:exact}: the limit equals $Z_{\Lambda_d}(s)$. In other dimensions, we bound every limit point by Theorem~\ref{thm:upper} from above by $\inf_\Gamma Z_\Gamma(s)$ for $0 < s < d$, and from below by $\sup_\Gamma Z_\Gamma(s)$ for $-2 < s < 0$. For the opposite bound, our method needs universal optimality, which for $d \ge 2$ is known only in dimensions $2$, $8$ and $24$. In a subsequent preprint~\cite[Theorem~2 and p.~2]{Eri26}, Eriksson addresses the negative-exponent range $-2 < s < 0$ in every dimension $d \ge 2$, obtaining on every compact extrinsically homogeneous $M$ a manifold-independent limit $-W_{d,a}$ with a power-saving remainder, where $s = -a$ ($0 < a < 2$) and $W_{d,a}$ is an infimum over unit-density periodic configurations in $\bR^d$. Outside dimensions $2$, $8$ and $24$, the positive-exponent range $0 < s < d$ remains open, as does evaluating $W_{d,a}$.
 
 \begin{openquestion}[Manifolds without symmetry]\label{oq:general}
 What is the second-order term of the optimal Riesz energy, for $-2 < s < d$, on a compact smooth submanifold that is not homogeneous?
@@ -499,7 +500,7 @@ We use homogeneity only through the background $B_N$: it makes $\int e^{-\pi t|y
 Finally, we obtain error terms of the form $o(N^{1+s/d})$ without a rate. For a quantitative rate, we need quantitative versions of the limits in Section~\ref{sec:proofs} together with a quantitative form of universal optimality for the lower bound.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \appendix
 
@@ -682,7 +683,7 @@ For part~(2), let $u \ge \frac{4}{9}$. This covers $u = t(1+\varepsilon)^{-2}$ a
     \frac{1}{L^d}\,\bigl(3C_1\log^d(2L)\bigr)^2\,\frac{u^{-d/2}}{L^d} = \frac{9C_1^2\log^{2d}(2L)}{L^{2d}}\,u^{-d/2}.
   \end{equation}
 \end{itemize}
-Finally $0 \le I_L(v) \le \int_{\bR^d} e^{-\pi v|w|^2}\,dw = v^{-d/2}$ for $v > 0$. Combining these bounds with $u \ge \frac49 t$ and $v = t(1+\varepsilon)^2 \ge t$ gives~\eqref{eq:large-t}.
+The bounds~\eqref{eq:latadd} and~\eqref{eq:addadd} hold for every $u > 0$ (since integrating the Gaussian over $\bR^d$ gives $u^{-d/2}$), so they also apply at any fixed $t > 0$ in part~(3). Finally $0 \le I_L(v) \le \int_{\bR^d} e^{-\pi v|w|^2}\,dw = v^{-d/2}$ for $v > 0$. Combining these bounds with $u \ge \frac49 t$ and $v = t(1+\varepsilon)^2 \ge t$ gives~\eqref{eq:large-t}.
 
 For part~(3), we fix $t > 0$ and let $L \to \infty$ in $D_{L, \Gamma}^{\flatlab}(t) = 1 + S_{L, \Gamma}(t) - I_L(t)$. In~\eqref{eq:latlat} with $u = t$ we write $v = \alpha_L w$, $w \in \Gamma \setminus \{0\}$. Since $\rho_L \to 1$, $\alpha_L \to 1$, $|[0, L]^d \cap ([0, L]^d - \alpha_L w)|/L^d = \prod_r (1 - \alpha_L|w_r|/L)_+ \to 1$, and each term is at most $e^{-\pi t|w|^2}$, dominated convergence sends the lattice sum to $\Theta_\Gamma(t) - 1$. The bounds~\eqref{eq:latadd} and~\eqref{eq:addadd} tend to $0$. With $w = x - y$,
 \[
@@ -706,6 +707,9 @@ J.~S.~Brauchart, D.~P.~Hardin, and E.~B.~Saff, \emph{The next-order term for opt
 
 \bibitem[CKMRV22]{CKMRV22}
 H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ (2) \textbf{196} (2022), no.~3, 983--1082, \doi{10.4007/annals.2022.196.3.3}, \arxiv{1902.05438v3}.
+
+\bibitem[Eri26]{Eri26}
+L.~Eriksson, \emph{The negative Riesz second term on spheres and spherical cap discrepancy}, AIRR ARR-2026-6S2H145PVK8QN98Y (2026), \url{https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/}.
 
 \bibitem[Fro76]{Fro76}
 K.~K.~Frolov, \emph{Upper error bounds for quadrature formulas on function classes}, Dokl.\ Akad.\ Nauk SSSR \textbf{231} (1976), no.~4, 818--821; English transl., Soviet Math.\ Dokl.\ \textbf{17} (1976), 1665--1669.

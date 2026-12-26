@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
-title: "Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24 (Lean 4 Companion)"
+title: "Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24"
 type: software
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "1.12"
-date-released: "2026-12-16"
+version: "v3"
+date-released: 2026-12-26
 repository-code: "https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds"
 license: "Apache-2.0"
 preferred-citation:
